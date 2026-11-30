@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="造物之间 · AIGC 科普互动展：从文字、图像到声音与影像，看懂生成式人工智能的原理、能力与边界。">
+<meta name="theme-color" content="#07080a">
+<title>造物之间 · AIGC 科普互动展</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+
+    <div class="nav-panel" id="nav-panel">
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#calibrate">认知校准</a>
+        <a href="#route">展区导览</a>
+        <a href="#history">生成简史</a>
+        <a href="#manifesto">关于展览</a>
+      </nav>
+      <a class="nav-cta" href="#route">开始参观 <span>↗</span></a>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-panel">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-glow glow-a" aria-hidden="true"></div>
+    <div class="hero-glow glow-b" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="eyebrow-strong">AIGC</span>
+          <span>生成式人工智能科普展</span>
+          <span class="slash">/</span>
+          <span>ONLINE 2026</span>
+        </p>
+
+        <h1>
+          <span class="line">一句话，</span>
+          <span class="line">如何<span class="accent">长出</span></span>
+          <span class="line">一个<span class="hollow">世界</span>？</span>
+        </h1>
+
+        <p class="lede">
+          从文字、图像到声音与影像，AIGC 正在重新定义“创作”。这里<span class="nobr">不神化</span>，<span class="nobr">也不恐吓</span>，只带你<strong>看懂它如何生成，也看清它为何会错</strong>。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#route">开始参观 <span class="arrow">↗</span></a>
+          <a class="btn btn-ghost" href="#calibrate">先校准三个直觉 <span class="arrow">↓</span></a>
+        </div>
+
+        <div class="hero-meta" aria-label="展览数据">
+          <div><strong>04</strong><span>主题展区</span></div>
+          <div><strong>12</strong><span>互动体验</span></div>
+          <div><strong>01</strong><span>条认知路径</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-delay="1">
+        <div class="stage-frame">
+          <div class="stage-aura" aria-hidden="true"></div>
+          <canvas id="gen-canvas" aria-hidden="true"></canvas>
+          <div class="stage-scan" aria-hidden="true"></div>
+          <span class="frame-label label-tl">LATENT SPACE / 潜空间</span>
+          <span class="frame-label label-tr"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+        </div>
+
+        <div class="prompt-card" aria-label="生成提示词演示">
+          <div class="prompt-head">
+            <span>PROMPT / 01</span>
+            <span class="status" id="prompt-status">READY</span>
+          </div>
+          <p class="prompt-text" id="prompt-text">一座漂浮在云海上的图书馆，清晨，薄雾，电影感光线<span class="caret" aria-hidden="true"></span></p>
+          <div class="prompt-foot">
+            <div class="prompt-tags" id="prompt-tags">
+              <span>文生图</span><span>扩散模型</span><span>电影感</span>
+            </div>
+            <button class="regen" id="regen" type="button" aria-label="重新生成图像演示">
+              重新生成 <span class="regen-icon" aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom" aria-hidden="true">
+      <div class="scroll-cue"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
+      <div class="hero-coord">AIGC / SCIENCE POPULARIZATION / 2026</div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">TEXT <b>文字</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">IMAGE <b>图像</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">VIDEO <b>视频</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">AUDIO <b>音频</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">CODE <b>代码</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">3D <b>三维</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">PROMPT <b>提示词</b></span><span class="marquee-star">✳</span>
+      </div>
+      <div class="marquee-group">
+        <span class="marquee-item">TEXT <b>文字</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">IMAGE <b>图像</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">VIDEO <b>视频</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">AUDIO <b>音频</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">CODE <b>代码</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">3D <b>三维</b></span><span class="marquee-star">✳</span>
+        <span class="marquee-item">PROMPT <b>提示词</b></span><span class="marquee-star">✳</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="造物之间，返回首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-text"><strong>造物之间</strong><span>AIGC SCIENCE EXHIBITION</span></span>
+        </a>
+        <p>让技术被看见，也被看懂。<br>一个关于生成式人工智能的科普互动展。</p>
+      </div>
+      <div class="footer-col">
+        <h4>EXHIBITION / 展览</h4>
+        <a href="#calibrate">认知校准</a>
+        <a href="#route">展区导览</a>
+        <a href="#history">生成简史</a>
+      </div>
+      <div class="footer-col">
+        <h4>PLANNED / 分馆</h4>
+        <a href="#route">原理馆</a>
+        <a href="#route">应用馆</a>
+        <a href="#route">辨识实验室</a>
+      </div>
+      <div class="footer-col">
+        <h4>NOTE / 说明</h4>
+        <p>本页面为 AIGC 科普展首页视觉稿。</p>
+        <p>案例与数据为教学示意，不构成专业建议。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 造物之间 · AIGC 科普互动展</span>
+      <a class="to-top" href="#top">BACK TO TOP <span>↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
