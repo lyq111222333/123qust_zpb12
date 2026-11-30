@@ -16,7 +16,7 @@
 
 <main id="main">
   <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
+  <section class="hero page" id="top" data-page="1">
     <div class="hero-glow glow-a" aria-hidden="true"></div>
     <div class="hero-glow glow-b" aria-hidden="true"></div>
 
@@ -50,28 +50,130 @@
           <span class="frame-label label-tl">LATENT SPACE / 潜空间</span>
           <span class="frame-label label-tr"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
         </div>
-
-        <div class="prompt-card" aria-label="生成提示词演示">
-          <div class="prompt-head">
-            <span>PROMPT / 01</span>
-            <span class="status" id="prompt-status">READY</span>
-          </div>
-          <p class="prompt-text" id="prompt-text">一座漂浮在云海上的图书馆，清晨，薄雾，电影感光线<span class="caret" aria-hidden="true"></span></p>
-          <div class="prompt-foot">
-            <div class="prompt-tags" id="prompt-tags">
-              <span>文生图</span><span>扩散模型</span><span>电影感</span>
-            </div>
-            <button class="regen" id="regen" type="button" aria-label="重新生成图像演示">
-              重新生成 <span class="regen-icon" aria-hidden="true">↻</span>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="hero-bottom" aria-hidden="true">
       <div class="scroll-cue"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
       <div class="hero-coord">AIGC / SCIENCE POPULARIZATION / 2026</div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · PRINCIPLE ================= -->
+  <section class="page principle" id="principle" data-page="2">
+    <div class="principle-glow" aria-hidden="true"></div>
+
+    <div class="principle-inner">
+      <div class="principle-copy">
+        <p class="eyebrow reveal">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="eyebrow-strong">02</span>
+          <span>基本原理</span>
+          <span class="slash">/</span>
+          <span>HOW IT WORKS</span>
+        </p>
+
+        <h2 class="principle-title reveal" data-delay="1">
+          它并不「理解」，<br>它只是在猜<span class="accent">下一步</span>。
+        </h2>
+
+        <p class="principle-lede reveal" data-delay="2">
+          写一段话、画一张图、生成一段视频，看起来是三件事，本质却是同一个动作：从海量内容里学到的规律出发，顺着你给的开头，一步步猜出最可能的下一步——猜完接上去，再接着猜。
+        </p>
+
+        <p class="principle-sub reveal" data-delay="2">
+          文字猜「下一个词」；图像从一片噪点开始，一步步猜「这一块该像什么」，把形状慢慢擦出来；视频还要多猜一个「下一秒怎么动」——<strong>路径不同，动作相同：把一次小预测重复几十上百次。</strong>
+        </p>
+
+        <div class="principle-actions reveal" data-delay="3">
+          <a class="btn btn-primary" href="#principle-detail">了解详情 <span class="arrow">↗</span></a>
+          <span class="principle-hint">03 分钟 / 无需技术背景</span>
+        </div>
+      </div>
+
+      <div class="prob-card reveal" data-delay="1" role="img" aria-label="示意图：同一个动作在三种内容上的样子。文字——「夏天的傍晚，天边」，它给出候选：晚霞 58%、云层 21%、夜色 9%；图像——从一片噪点开始，第 1 步、第 20 步、第 40 步逐步擦出晚霞；视频——同一张图接着猜下一秒，云在飘、光在变。每一步都只猜一点点，猜完接回输入，重复几十上百次。">
+        <div class="prob-head">
+          <span>同一个动作 · 三种内容</span>
+          <span class="prob-live"><i></i>LIVE</span>
+        </div>
+
+        <ul class="mode-list">
+          <li class="mode-row">
+            <span class="mode-tag">文字</span>
+            <div class="mode-body">
+              <p class="mode-ex">夏天的傍晚，天边<span class="mode-blank">___</span></p>
+              <div class="mode-chips">
+                <span class="chip is-pick">晚霞 <i>58%</i></span>
+                <span class="chip">云层 <i>21%</i></span>
+                <span class="chip">夜色 <i>09%</i></span>
+              </div>
+            </div>
+          </li>
+
+          <li class="mode-row">
+            <span class="mode-tag">图像</span>
+            <div class="mode-body">
+              <p class="mode-ex">从一片噪点开始，一步步擦出画面</p>
+              <div class="mode-frames">
+                <figure><i class="frame f1"></i><figcaption>第 1 步</figcaption></figure>
+                <figure><i class="frame f2"></i><figcaption>第 20 步</figcaption></figure>
+                <figure><i class="frame f3"></i><figcaption>第 40 步</figcaption></figure>
+              </div>
+            </div>
+          </li>
+
+          <li class="mode-row">
+            <span class="mode-tag">视频</span>
+            <div class="mode-body">
+              <p class="mode-ex">同一张图，接着猜下一秒</p>
+              <div class="mode-frames">
+                <figure><i class="frame v1"></i><figcaption>第 1 秒</figcaption></figure>
+                <figure><i class="frame v2"></i><figcaption>第 2 秒</figcaption></figure>
+                <span class="mode-note">云在飘，光在变</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <p class="prob-foot">每一步只猜一点点，猜完接回输入——几十上百次之后，就成了那段话、那张图、那段视频。</p>
+      </div>
+    </div>
+
+    <ol class="principle-steps reveal" data-delay="2">
+      <li><span>01</span><b>先学规律</b><em>文字、图片、视频、声音一起读，学的是「什么后面接什么」</em></li>
+      <li><span>02</span><b>再猜一步</b><em>文字猜词，图像从噪点擦出细节，视频猜帧</em></li>
+      <li><span>03</span><b>接上重来</b><em>猜到的结果变成新输入，重复几十上百次</em></li>
+    </ol>
+  </section>
+
+  <!-- ================= 03 · TEST PAGE（仅用于翻页测试；正式内容接入后整节替换） ================= -->
+  <section class="page testpage" id="page3" data-page="3">
+    <div class="testpage-glow" aria-hidden="true"></div>
+
+    <div class="testpage-inner">
+      <p class="eyebrow reveal">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="eyebrow-strong">03</span>
+        <span>测试页</span>
+        <span class="slash">/</span>
+        <span>TEST ONLY</span>
+      </p>
+
+      <h2 class="testpage-title reveal" data-delay="1">
+        第三页，<br>只用来验证<span class="accent">翻页</span>。
+      </h2>
+
+      <p class="testpage-lede reveal" data-delay="2">
+        这一节是临时占位：上下折返、连续滚轮、拖动滚动条之后的自动吸附，都在这里测。正式内容写好以后直接替换本节 HTML，保留 <code>data-page="3"</code> 就能沿用同一套动画与停靠点。
+      </p>
+
+      <ol class="testpage-list reveal" data-delay="2">
+        <li><span>01</span><b>停靠点变成四个</b><em>首屏 / 原理页 / 测试页 / 页脚</em></li>
+        <li><span>02</span><b>动画参数不变</b><em>整屏 720ms，easeInOutQuart</em></li>
+        <li><span>03</span><b>替换后不用改脚本</b><em>页数由 data-page 自动统计</em></li>
+      </ol>
+
+      <p class="testpage-foot reveal" data-delay="3">TEST PAGE · 可整节删除，不影响其他页面</p>
     </div>
   </section>
 
@@ -99,7 +201,16 @@
     </div>
   </div>
 
+  <!-- 详情内容接入位：后续「基本原理详解」填进这里，去掉 hidden 后 #principle-detail 即可跳转 -->
+  <section class="detail-slot" id="principle-detail" hidden></section>
+
 </main>
+
+<nav class="page-nav" aria-label="页面切换">
+  <a class="page-nav-item is-active" href="#top" aria-label="第 1 页：首页" aria-current="page"><em>01</em><i></i><span>首页</span></a>
+  <a class="page-nav-item" href="#principle" aria-label="第 2 页：基本原理"><em>02</em><i></i><span>基本原理</span></a>
+  <a class="page-nav-item" href="#page3" aria-label="第 3 页：测试页"><em>03</em><i></i><span>测试页</span></a>
+</nav>
 
 <footer class="site-footer">
   <div class="footer-inner">

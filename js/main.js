@@ -11,6 +11,16 @@
     .map(id => document.getElementById(id))
     .filter(Boolean);
 
+  /* 文档高度与区块偏移只在加载 / 尺寸变化时量一次，滚动中不再读布局 */
+  let docMax = 0;
+  let sectionOffsets = [];
+
+  function measureStatic(){
+    docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    sectionOffsets = sections.map(sec => sec.getBoundingClientRect().top + y);
+  }
+
   let ticking = false;
   function onScroll(){
     if (ticking) return;
@@ -19,14 +29,15 @@
       const y = window.scrollY || document.documentElement.scrollTop;
       if (header) header.classList.toggle("scrolled", y > 24);
 
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+      if (progress && docMax > 0) {
+        progress.style.width = Math.min(100, (y / docMax) * 100) + "%";
+      }
 
       let current = "top";
-      const anchor = window.innerHeight * 0.42;
-      sections.forEach(sec => {
-        if (sec.getBoundingClientRect().top <= anchor) current = sec.id;
-      });
+      const anchor = y + window.innerHeight * 0.42;
+      for (let i = 0; i < sections.length; i++) {
+        if (sectionOffsets[i] <= anchor) current = sections[i].id;
+      }
       railLinks.forEach(link => {
         link.classList.toggle("active", link.dataset.target === current);
       });
@@ -34,6 +45,13 @@
     });
   }
   window.addEventListener("scroll", onScroll, {passive:true});
+
+  measureStatic();
+  window.addEventListener("load", measureStatic);
+  window.addEventListener("resize", () => {
+    clearTimeout(measureStatic._t);
+    measureStatic._t = setTimeout(measureStatic, 150);
+  });
   onScroll();
 
   /* ---------- mobile menu ---------- */
@@ -100,106 +118,8 @@
     });
   });
 
-  /* ---------- prompt regeneration ---------- */
-  const prompts = [
-    {
-      text:"一座漂浮在云海上的图书馆，清晨，薄雾，电影感光线",
-      tags:["文生图","扩散模型","电影感"],
-      palette:["#d8ff4f","#7ee8ff","#ff7eb6"]
-    },
-    {
-      text:"一只由透明玻璃构成的鲸，穿过深蓝色的城市夜空，体积光",
-      tags:["文生图","概念艺术","体积光"],
-      palette:["#7ee8ff","#6f8cff","#d8ff4f"]
-    },
-    {
-      text:"未来植物园，巨大的发光叶片，雨后，湿润的金属与苔藓",
-      tags:["文生图","生态幻想","微距"],
-      palette:["#d8ff4f","#68ffb0","#ffcf6e"]
-    },
-    {
-      text:"一台正在做梦的旧收音机，漂浮的声波，暖色胶片颗粒",
-      tags:["文生图","复古未来","胶片"],
-      palette:["#ff9e6e","#ff7eb6","#d8ff4f"]
-    }
-  ];
-  let promptIndex = 0;
-  const promptText = document.getElementById("prompt-text");
-  const promptTags = document.getElementById("prompt-tags");
-  const promptStatus = document.getElementById("prompt-status");
-  const regenBtn = document.getElementById("regen");
-  let isGenerating = false;
-
-  function setPromptContent(item){
-    promptText.innerHTML = "";
-    const textNode = document.createTextNode(item.text);
-    promptText.appendChild(textNode);
-    const caret = document.createElement("span");
-    caret.className = "caret";
-    caret.setAttribute("aria-hidden","true");
-    promptText.appendChild(caret);
-
-    promptTags.innerHTML = "";
-    item.tags.forEach(tag => {
-      const span = document.createElement("span");
-      span.textContent = tag;
-      promptTags.appendChild(span);
-    });
-  }
-
-  function typePrompt(text, done){
-    if (prefersReduced) {
-      promptText.textContent = text;
-      const caret = document.createElement("span");
-      caret.className = "caret";
-      caret.setAttribute("aria-hidden","true");
-      promptText.appendChild(caret);
-      done();
-      return;
-    }
-    promptText.innerHTML = "";
-    const caret = document.createElement("span");
-    caret.className = "caret";
-    caret.setAttribute("aria-hidden","true");
-    promptText.appendChild(caret);
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i >= text.length) {
-        clearInterval(timer);
-        done();
-        return;
-      }
-      promptText.insertBefore(document.createTextNode(text.charAt(i)), caret);
-      i++;
-    }, 26);
-  }
-
-  regenBtn.addEventListener("click", () => {
-    if (isGenerating) return;
-    isGenerating = true;
-    promptIndex = (promptIndex + 1) % prompts.length;
-    const item = prompts[promptIndex];
-    regenBtn.disabled = true;
-    promptStatus.textContent = "GENERATING...";
-    promptStatus.style.color = "var(--cyan)";
-
-    if (window.__genBloom) window.__genBloom.regenerate(item.palette);
-
-    setTimeout(() => {
-      typePrompt(item.text, () => {
-        promptTags.innerHTML = "";
-        item.tags.forEach(tag => {
-          const span = document.createElement("span");
-          span.textContent = tag;
-          promptTags.appendChild(span);
-        });
-        promptStatus.textContent = "READY";
-        promptStatus.style.color = "";
-        regenBtn.disabled = false;
-        isGenerating = false;
-      });
-    }, prefersReduced ? 180 : 760);
-  });
+  /* ---------- palette ---------- */
+  const PALETTE = ["#d8ff4f","#7ee8ff","#ff7eb6"];
 
   /* ---------- generative canvas ---------- */
   const canvas = document.getElementById("gen-canvas");
@@ -211,7 +131,7 @@
     let mouse = {x:0, y:0, tx:0, ty:0};
     let rafId = null;
     let running = true;
-    let currentPalette = prompts[0].palette;
+    let currentPalette = PALETTE.slice();
     let targetPalette = currentPalette.slice();
     let colorMix = 0;
     let burst = 0;
@@ -432,19 +352,6 @@
       mouse.tx = 0; mouse.ty = 0;
     });
 
-    window.__genBloom = {
-      regenerate(palette){
-        targetPalette = palette.slice(0,3);
-        colorMix = 0;
-        burst = 1;
-        if (prefersReduced) {
-          currentPalette = targetPalette.slice();
-          colorMix = 1;
-          draw(0, true);
-        }
-      }
-    };
-
     // smooth pointer movement
     if (!prefersReduced) {
       (function follow(){
@@ -484,5 +391,266 @@
     } else {
       rafId = requestAnimationFrame(loop);
     }
+  }
+
+
+
+/* ---------- page turning ---------- */
+  const pageEls = Array.from(document.querySelectorAll("[data-page]"));
+  const pageNavItems = Array.from(document.querySelectorAll(".page-nav-item"));
+  const scroller = document.scrollingElement || document.documentElement;
+
+  /* 停靠点 = 每一屏的页顶 + 文档最底部（marquee / 页脚作为最后一屏）
+     滚轮只在停靠点之间整屏移动，任何时候都不交给原生滚动，避免“动画被吞” */
+  let stops = [];
+  let activeNav = -1;
+
+  const currentY = () => scroller.scrollTop;
+
+  const measurePages = () => {
+    const y = currentY();
+    const tops = pageEls.map(el => el.getBoundingClientRect().top + y);
+    const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (tops.length && bottom > tops[tops.length - 1] + 8) tops.push(bottom);
+    stops = tops;
+  };
+
+  const nearestStop = () => {
+    const y = currentY();
+    let best = 0, bestD = Infinity;
+    for (let i = 0; i < stops.length; i++) {
+      const d = Math.abs(stops[i] - y);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  };
+
+  /* 正好停在某个停靠点时返回它的序号，否则 -1 */
+  const alignedStop = () => {
+    const y = currentY();
+    for (let i = 0; i < stops.length; i++) {
+      if (Math.abs(stops[i] - y) < 2) return i;
+    }
+    return -1;
+  };
+
+  function syncPageNav(){
+    if (!stops.length) return;
+    const idx = Math.min(nearestStop(), pageEls.length - 1);
+    if (idx === activeNav) return;
+    activeNav = idx;
+    pageNavItems.forEach((item, i) => {
+      const on = i === idx;
+      item.classList.toggle("is-active", on);
+      if (on) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      measurePages();
+      syncPageNav();
+    }, 120);
+  });
+
+  window.addEventListener("load", () => {
+    measurePages();
+    syncPageNav();
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measurePages();
+      syncPageNav();
+    });
+  }
+
+  if (pageEls.length > 1) {
+    let turning = false;
+    let turnRaf = 0;
+    let turnId = 0;
+    /* 上一次翻页结束的时刻：只用来判断“是不是同一个手势的余量” */
+    let lastTurnEnd = 0;
+    let acc = 0, accDir = 0, accTime = 0;
+
+    const rootStyle = document.documentElement.style;
+
+    /* fullPage 式缓动：慢起、快走、慢收，整屏一次滑到位 */
+    const easeInOutQuart = t =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+    const finishTurn = () => {
+      cancelAnimationFrame(turnRaf);
+      turning = false;
+      lastTurnEnd = performance.now();
+      rootStyle.scrollBehavior = "";
+      acc = 0;
+      syncPageNav();
+    };
+
+    const turnTo = i => {
+      if (!stops.length) return;
+
+      const my = ++turnId;
+      /* 每次翻页前重测一次（单次布局读取，不在动画帧里），抵消字体/回流偏移 */
+      measurePages();
+      i = Math.max(0, Math.min(stops.length - 1, i));
+
+      const target = stops[i];
+      const startY = currentY();
+      const dist = target - startY;
+
+      turning = true;
+      cancelAnimationFrame(turnRaf);
+
+      if (i < pageEls.length && history.replaceState) {
+        history.replaceState(null, "", "#" + pageEls[i].id);
+      }
+
+      /* 逐帧写 scrollTop，必须关掉 CSS 的平滑滚动，否则每帧都会重新起滑 */
+      rootStyle.scrollBehavior = "auto";
+
+      if (prefersReduced || Math.abs(dist) < 0.5) {
+        scroller.scrollTop = target;
+        finishTurn();
+        return;
+      }
+
+      /* 距离越短动画越短：整屏 720ms，小吸附不至于拖满 */
+      const dur = Math.round(Math.min(720, Math.max(280, Math.abs(dist) * 1.6)));
+      const t0 = performance.now();
+      const step = now => {
+        if (my !== turnId) return;
+        const p = Math.min(1, (now - t0) / dur);
+        scroller.scrollTop = startY + dist * easeInOutQuart(p);
+        if (p < 1) {
+          turnRaf = requestAnimationFrame(step);
+        } else {
+          scroller.scrollTop = target;
+          finishTurn();
+        }
+      };
+      turnRaf = requestAnimationFrame(step);
+
+      /* 兜底：标签页被挂起等情况，避免一直锁死 */
+      setTimeout(() => {
+        if (my === turnId && turning) {
+          scroller.scrollTop = target;
+          finishTurn();
+        }
+      }, dur + 900);
+    };
+
+    window.addEventListener("wheel", e => {
+      if (e.ctrlKey || e.metaKey) return;
+
+      const delta = e.deltaMode === 1 ? e.deltaY * 16
+        : e.deltaMode === 2 ? e.deltaY * window.innerHeight
+        : e.deltaY;
+      if (!delta) return;
+      if (Math.abs(e.deltaX) > Math.abs(delta)) return;
+
+      const now = performance.now();
+
+      /* 动画进行中：只吞事件，不交还原生滚动，否则动画会被抢走 */
+      if (turning) {
+        e.preventDefault();
+        return;
+      }
+
+      const dir = delta > 0 ? 1 : -1;
+      const at = alignedStop();
+
+      /* 停在两屏之间（拖过滚动条）：吸附到最近一屏，一定带动画 */
+      if (at < 0) {
+        e.preventDefault();
+        turnTo(nearestStop());
+        return;
+      }
+
+      const target = at + dir;
+
+      /* 到头了：锁住，不滑出页脚 */
+      if (target < 0 || target >= stops.length) {
+        e.preventDefault();
+        return;
+      }
+
+      e.preventDefault();
+
+      /* 同方向手势内累计，避免 1px 抖动就翻页；
+         刚翻完 300ms 内的余量要一次实打实的滚动才继续翻，免得惯性连跳 */
+      if (now - accTime > 320 || dir !== accDir) {
+        acc = 0;
+        accDir = dir;
+      }
+      accTime = now;
+      acc += delta;
+
+      const need = now - lastTurnEnd < 300 ? 60 : 8;
+      if (Math.abs(acc) < need) return;
+
+      acc = 0;
+      turnTo(target);
+    }, {passive: false});
+
+    /* 键盘：方向键 / 翻页键 / 空格 整屏翻 */
+    window.addEventListener("keydown", e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+
+      let dir = 0;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) dir = 1;
+      else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) dir = -1;
+      if (!dir) return;
+
+      if (turning) { e.preventDefault(); return; }
+
+      const at = alignedStop();
+      if (at < 0) {
+        e.preventDefault();
+        turnTo(nearestStop());
+        return;
+      }
+
+      const target = at + dir;
+      if (target < 0 || target >= stops.length) { e.preventDefault(); return; }
+
+      e.preventDefault();
+      turnTo(target);
+    });
+
+    /* 右侧页码直接跳转，同样走缓动 */
+    pageNavItems.forEach(item => {
+      item.addEventListener("click", e => {
+        const href = item.getAttribute("href") || "";
+        const idx = pageEls.findIndex(el => href === "#" + el.id);
+        if (idx < 0) return;
+        e.preventDefault();
+        if (turning) return;
+        turnTo(idx);
+      });
+    });
+
+    /* 滚动事件只做一次 rAF 节流的状态同步，不读布局 */
+    let navTick = false;
+    window.addEventListener("scroll", () => {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(() => {
+        navTick = false;
+        syncPageNav();
+      });
+    }, {passive: true});
+
+    measurePages();
+    syncPageNav();
+  } else {
+    measurePages();
+    syncPageNav();
   }
 })();
