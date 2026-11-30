@@ -1,5 +1,5 @@
 /* =========================================================
-   造物之间 · AIGC 科普互动展
+   AIGC 科普
    首页 / 样式表
    ========================================================= */
 
@@ -710,6 +710,9 @@ button{ border: 0; background: none; cursor: pointer; }
   display: grid; grid-template-columns: minmax(260px, 1.4fr) .7fr .7fr minmax(180px,.8fr);
   gap: clamp(28px, 5vw, 80px);
   padding-bottom: 48px;
+}
+.footer-main--simple{
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
 }
 .footer-brand .brand{ margin-bottom: 18px; }
 .footer-brand > p{ max-width: 300px; color: var(--dim); font-size: 12px; line-height: 1.9; }

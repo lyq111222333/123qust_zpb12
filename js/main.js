@@ -17,7 +17,7 @@
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY || document.documentElement.scrollTop;
-      header.classList.toggle("scrolled", y > 24);
+      if (header) header.classList.toggle("scrolled", y > 24);
 
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
@@ -39,21 +39,23 @@
   /* ---------- mobile menu ---------- */
   const menuToggle = document.getElementById("menu-toggle");
   const navPanel = document.getElementById("nav-panel");
-  function closeMenu(){
-    document.body.classList.remove("menu-open");
-    menuToggle.setAttribute("aria-expanded","false");
-    menuToggle.setAttribute("aria-label","打开菜单");
+  if (menuToggle && navPanel) {
+    const closeMenu = () => {
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded","false");
+      menuToggle.setAttribute("aria-label","打开菜单");
+    };
+    menuToggle.addEventListener("click", () => {
+      const open = !document.body.classList.contains("menu-open");
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+    });
+    navPanel.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeMenu();
+    });
   }
-  menuToggle.addEventListener("click", () => {
-    const open = !document.body.classList.contains("menu-open");
-    document.body.classList.toggle("menu-open", open);
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
-  });
-  navPanel.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeMenu();
-  });
 
   /* ---------- reveal on scroll ---------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
