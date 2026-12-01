@@ -1,0 +1,152 @@
+/* =========================================================
+   二级页 · 日常办公
+   依赖 style.css 中的颜色与字体变量
+   ========================================================= */
+
+.office-page{
+  min-height: 100svh;
+  background:
+    radial-gradient(70% 52% at 8% 0%, rgba(216,255,79,.10), rgba(216,255,79,0) 62%),
+    radial-gradient(60% 48% at 100% 100%, rgba(126,232,255,.075), rgba(126,232,255,0) 64%),
+    var(--bg);
+}
+
+/* ---------- 主体 ---------- */
+.office-main{
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(22px, 3.4vh, 36px) var(--pad) clamp(64px, 9vh, 116px);
+}
+
+.office-crumb{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
+  color: var(--dim);
+}
+.office-crumb a{ color: var(--muted); transition: color .25s; }
+.office-crumb a:hover{ color: var(--lime); }
+.office-crumb i{ font-style: normal; color: var(--line-strong); }
+.office-crumb b{ font-weight: 400; color: var(--ink); }
+
+/* ---------- 页首 ---------- */
+.office-hero{ margin-top: clamp(22px, 3.4vh, 36px); max-width: 920px; }
+.office-hero h1{
+  margin: 18px 0 0;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(40px, 5.8vw, 76px); line-height: 1.16; letter-spacing: -.055em;
+}
+.office-hero h1 .office-accent{ color: var(--lime); }
+.office-lede{
+  margin-top: 20px; max-width: 62ch;
+  color: #b8bab6; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.95;
+}
+.office-tags{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.office-tags span{
+  padding: 6px 11px; border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--muted);
+}
+.office-tags span::before{ content: "·"; color: var(--lime); margin-right: 6px; }
+
+/* ---------- 两部分总览 ---------- */
+.office-index{
+  margin-top: clamp(44px, 7vh, 80px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.office-card{
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  padding: clamp(24px, 3.2vh, 38px) clamp(22px, 2.4vw, 34px) clamp(22px, 3vh, 32px);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(255,255,255,.035), rgba(255,255,255,.006));
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.office-card:hover{ border-color: rgba(216,255,79,.38); }
+.office-card:nth-child(2):hover{ border-color: rgba(126,232,255,.38); }
+.office-card:focus-visible{ outline: 1px solid var(--lime); outline-offset: 3px; }
+.office-card:nth-child(2):focus-visible{ outline-color: var(--cyan); }
+.office-card::before{
+  content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(180deg, var(--lime), rgba(216,255,79,0));
+  opacity: .6;
+}
+.office-card:nth-child(2)::before{
+  background: linear-gradient(180deg, var(--cyan), rgba(126,232,255,0));
+}
+.office-card-top{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.office-no{
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--lime);
+}
+.office-card:nth-child(2) .office-no{ color: var(--cyan); }
+.office-go{
+  font-size: 14px; line-height: 1; color: var(--dim);
+  transition: color .25s, transform .25s;
+}
+.office-card:hover .office-go{ color: var(--lime); transform: translate(2px,-2px); }
+.office-card:nth-child(2):hover .office-go{ color: var(--cyan); }
+.office-card h2{
+  margin: 14px 0 0;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(26px, 2.6vw, 38px); line-height: 1.2; letter-spacing: -.04em;
+}
+.office-en{
+  margin-top: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: var(--dim);
+}
+.office-summary{
+  margin-top: 16px;
+  color: #b8bab6; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.9;
+}
+/* ---------- 页尾说明 ---------- */
+.office-note{
+  margin-top: clamp(32px, 4.5vh, 54px); padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px 22px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--dim);
+}
+.office-note a{ color: var(--muted); transition: color .25s; }
+.office-note a:hover{ color: var(--lime); }
+
+/* ---------- 进入动画 ---------- */
+@keyframes office-rise{
+  from{ opacity: 0; transform: translate3d(0, 18px, 0); }
+  to{ opacity: 1; transform: none; }
+}
+@keyframes office-bar{
+  from{ transform: scaleY(0); }
+  to{ transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .office-crumb,
+  .office-hero > *,
+  .office-card,
+  .office-note{
+    animation: office-rise .78s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .office-crumb{ animation-delay: .05s; }
+  .office-hero > :nth-child(1){ animation-delay: .11s; }
+  .office-hero > :nth-child(2){ animation-delay: .17s; }
+  .office-hero > :nth-child(3){ animation-delay: .24s; }
+  .office-hero > :nth-child(4){ animation-delay: .31s; }
+  .office-card{ animation-delay: .40s; }
+  .office-card + .office-card{ animation-delay: .47s; }
+  .office-note{ animation-delay: .55s; }
+
+  .office-card::before{
+    transform-origin: top;
+    animation: office-bar .9s cubic-bezier(.22,.61,.36,1) both;
+    animation-delay: .55s;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px){
+  .office-index{ grid-template-columns: 1fr; }
+  .office-hero h1{ font-size: clamp(34px, 9vw, 52px); }
+}
+@media (max-width: 560px){
+  .office-main{ padding-top: 20px; }
+  .office-lede{ font-size: 13.5px; }
+}

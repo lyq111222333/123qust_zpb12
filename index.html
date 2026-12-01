@@ -231,13 +231,6 @@
         <span>PICK A TOOL</span>
       </p>
 
-      <!-- <h2 class="picker-title reveal" data-delay="1">
-        先看你要交出什么，<br>再决定点哪一个。
-      </h2> -->
-
-      <!-- <p class="picker-lede reveal" data-delay="2">
-        下面四类，是按「最后交出去的东西」分的。文档、图片、视频、代码，是哪一种，就点哪一种。
-      </p> -->
       <p class="picker-tip reveal">点击下面任意一张，查看这一类工作的具体做法。</p>
 
       <ul class="picker-grid">
@@ -274,11 +267,6 @@
           </a>
         </li>
       </ul>
-
-      <!-- <div class="picker-hint reveal" data-delay="3">
-        <h3>不确定选哪个？</h3>
-        <p>先问自己一句：最后交出去的是什么东西？一段文字就点办公，一张图就点设计，一条视频就点剪辑，一段代码就点编程。一个活跨两栏很常见——做海报既要文案也要图，那就先按「最难的那一步」选，另一半回头再补。</p>
-      </div> -->
     </div>
 
     <div class="picker-panels">
@@ -290,7 +278,7 @@
           <button class="pick-tab" type="button" aria-pressed="false" data-pick="pick-video"><em>03</em>视频剪辑</button>
           <button class="pick-tab" type="button" aria-pressed="false" data-pick="pick-code"><em>04</em>编程</button>
         </div>
-        <button class="pick-back" type="button">← 返回四选一</button>
+        <button class="pick-back" type="button">← 返回</button>
       </div>
 
       <!-- 01 · 日常办公 -->
@@ -307,8 +295,8 @@
           <li>数字、日期、人名，拿到手自己核一遍。</li>
         </ul>
 
-        <!-- 详情页接入位：office.html 建好后，把下一行注释打开 -->
-        <!-- <a class="pick-more" href="office.html">完整步骤 ↗</a> -->
+        <!-- 详情页：office.html -->
+        <a class="pick-more" href="office.html" data-detail-page="office.html" aria-label="了解详情：日常办公">了解详情 <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
 
       <!-- 02 · 设计 -->
@@ -326,8 +314,8 @@
           <li>手、字、反光，是最容易被看穿的三处。</li>
         </ul>
 
-        <!-- 详情页接入位：design.html 建好后，把下一行注释打开 -->
-        <!-- <a class="pick-more" href="design.html">完整步骤 ↗</a> -->
+        <!-- 详情页接入位：design.html 建好后，把 href="#" 改为 href="design.html" -->
+        <a class="pick-more" href="#" data-detail-page="design.html" aria-label="了解详情：设计">了解详情 <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
 
       <!-- 03 · 视频剪辑 -->
@@ -344,8 +332,8 @@
           <li>口型、字幕、转场、音乐版权，逐个过一遍。</li>
         </ul>
 
-        <!-- 详情页接入位：video.html 建好后，把下一行注释打开 -->
-        <!-- <a class="pick-more" href="video.html">完整步骤 ↗</a> -->
+        <!-- 详情页接入位：video.html 建好后，把 href="#" 改为 href="video.html" -->
+        <a class="pick-more" href="#" data-detail-page="video.html" aria-label="了解详情：视频剪辑">了解详情 <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
 
       <!-- 04 · 编程 -->
@@ -362,8 +350,8 @@
           <li>让它改代码前先备份，看清楚它有没有动你的文件。</li>
         </ul>
 
-        <!-- 详情页接入位：code.html 建好后，把下一行注释打开 -->
-        <!-- <a class="pick-more" href="code.html">完整步骤 ↗</a> -->
+        <!-- 详情页接入位：code.html 建好后，把 href="#" 改为 href="code.html" -->
+        <a class="pick-more" href="#" data-detail-page="code.html" aria-label="了解详情：编程">了解详情 <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
 
     </div>
@@ -428,7 +416,6 @@
               <li>别人的脸和声音，先征得同意再处理。</li>
               <li>诈骗、骚扰、歧视、违法的内容，避开就好。</li>
             </ul>
-            <!-- <p class="norm-band-foot">这三条不难守，守住就好。</p> -->
           </div>
         </div>
       </div>

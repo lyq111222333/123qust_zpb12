@@ -3,22 +3,14 @@
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- header / progress ---------- */
-  const header = document.getElementById("site-header");
+  /* ---------- scroll progress ---------- */
   const progress = document.getElementById("scroll-progress");
-  const railLinks = Array.from(document.querySelectorAll(".rail-link"));
-  const sections = ["top","calibrate","route","history","manifesto"]
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
 
-  /* 文档高度与区块偏移只在加载 / 尺寸变化时量一次，滚动中不再读布局 */
+  /* 文档高度只在加载 / 尺寸变化时量一次，滚动中不再读布局 */
   let docMax = 0;
-  let sectionOffsets = [];
 
-  function measureStatic(){
+  function measureDoc(){
     docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const y = window.scrollY || document.documentElement.scrollTop || 0;
-    sectionOffsets = sections.map(sec => sec.getBoundingClientRect().top + y);
   }
 
   let ticking = false;
@@ -27,53 +19,21 @@
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY || document.documentElement.scrollTop;
-      if (header) header.classList.toggle("scrolled", y > 24);
-
       if (progress && docMax > 0) {
         progress.style.width = Math.min(100, (y / docMax) * 100) + "%";
       }
-
-      let current = "top";
-      const anchor = y + window.innerHeight * 0.42;
-      for (let i = 0; i < sections.length; i++) {
-        if (sectionOffsets[i] <= anchor) current = sections[i].id;
-      }
-      railLinks.forEach(link => {
-        link.classList.toggle("active", link.dataset.target === current);
-      });
       ticking = false;
     });
   }
   window.addEventListener("scroll", onScroll, {passive:true});
 
-  measureStatic();
-  window.addEventListener("load", measureStatic);
+  measureDoc();
+  window.addEventListener("load", measureDoc);
   window.addEventListener("resize", () => {
-    clearTimeout(measureStatic._t);
-    measureStatic._t = setTimeout(measureStatic, 150);
+    clearTimeout(measureDoc._t);
+    measureDoc._t = setTimeout(measureDoc, 150);
   });
   onScroll();
-
-  /* ---------- mobile menu ---------- */
-  const menuToggle = document.getElementById("menu-toggle");
-  const navPanel = document.getElementById("nav-panel");
-  if (menuToggle && navPanel) {
-    const closeMenu = () => {
-      document.body.classList.remove("menu-open");
-      menuToggle.setAttribute("aria-expanded","false");
-      menuToggle.setAttribute("aria-label","打开菜单");
-    };
-    menuToggle.addEventListener("click", () => {
-      const open = !document.body.classList.contains("menu-open");
-      document.body.classList.toggle("menu-open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
-    });
-    navPanel.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeMenu();
-    });
-  }
 
   /* ---------- reveal on scroll ---------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
@@ -90,33 +50,6 @@
     }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
     revealEls.forEach(el => revealObserver.observe(el));
   }
-
-  /* ---------- myth cards ---------- */
-  document.querySelectorAll(".myth-toggle").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".myth-card");
-      const open = !card.classList.contains("open");
-      card.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", String(open));
-    });
-  });
-
-  /* ---------- route accordion ---------- */
-  const routeRows = Array.from(document.querySelectorAll(".route-row"));
-  routeRows.forEach(row => {
-    const btn = row.querySelector(".route-head");
-    btn.addEventListener("click", () => {
-      const willOpen = !row.classList.contains("open");
-      routeRows.forEach(other => {
-        other.classList.remove("open");
-        other.querySelector(".route-head").setAttribute("aria-expanded","false");
-      });
-      if (willOpen) {
-        row.classList.add("open");
-        btn.setAttribute("aria-expanded","true");
-      }
-    });
-  });
 
   /* ---------- palette ---------- */
   const PALETTE = ["#d8ff4f","#7ee8ff","#ff7eb6"];
@@ -706,6 +639,13 @@
     });
 
     if (pickBack) pickBack.addEventListener("click", closePick);
+
+    /* 详情页尚未建立：# 占位链接先拦截；把 href 换成真实页面后自动生效 */
+    picker.querySelectorAll(".pick-more").forEach(link => {
+      link.addEventListener("click", e => {
+        if ((link.getAttribute("href") || "") === "#") e.preventDefault();
+      });
+    });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && picker.classList.contains("is-open")) {
