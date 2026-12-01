@@ -653,4 +653,67 @@
     measurePages();
     syncPageNav();
   }
+
+  /* ---------- page 04 · pick a tool ---------- */
+  const picker = document.querySelector(".picker");
+  if (picker) {
+    const pickCards = Array.from(picker.querySelectorAll(".picker-card"));
+    const pickTabs = Array.from(picker.querySelectorAll(".pick-tab"));
+    const pickPanels = Array.from(picker.querySelectorAll(".pick-panel"));
+    const pickBack = picker.querySelector(".pick-back");
+    let pickId = "pick-office";
+
+    function syncPick(){
+      pickPanels.forEach(p => {
+        const on = p.id === pickId;
+        p.classList.toggle("is-active", on);
+        p.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      pickTabs.forEach(t => {
+        t.setAttribute("aria-pressed", t.dataset.pick === pickId ? "true" : "false");
+      });
+    }
+
+    function openPick(id, focus){
+      if (!pickPanels.some(p => p.id === id)) return;
+      pickId = id;
+      picker.classList.add("is-open");
+      syncPick();
+      if (focus) {
+        const heading = picker.querySelector("#" + id + " h3");
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function closePick(){
+      picker.classList.remove("is-open");
+      const card = pickCards.find(c => (c.getAttribute("href") || "") === "#" + pickId);
+      if (card) card.focus({ preventScroll: true });
+    }
+
+    pickCards.forEach(card => {
+      card.addEventListener("click", e => {
+        e.preventDefault();
+        openPick((card.getAttribute("href") || "").replace("#", ""), true);
+      });
+    });
+
+    pickTabs.forEach(tab => {
+      tab.addEventListener("click", () => openPick(tab.dataset.pick, true));
+    });
+
+    if (pickBack) pickBack.addEventListener("click", closePick);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && picker.classList.contains("is-open")) {
+        e.preventDefault();
+        closePick();
+      }
+    });
+
+    syncPick();
+  }
 })();

@@ -166,10 +166,6 @@
             <p class="scenes-lede">
               从背单词到写周报，从出草图到剪片子。下面六类是最常见的用法，每张卡写清三件事：它做什么、人留下什么、常用哪些工具——比记住工具名字更重要的是看清分工。
             </p>
-            <div class="scenes-actions">
-              <a class="btn btn-primary" href="#scene-detail">了解详情 <span class="arrow">↗</span></a>
-              <span class="scenes-hint">01 分钟 / 场景 + 工具速查</span>
-            </div>
           </div>
         </div>
       </div>
@@ -224,12 +220,161 @@
     </div>
   </section>
 
-  <!-- ================= 04 · RESPONSIBLE USE ================= -->
-  <section class="page norms" id="page4" data-page="4">
-    <div class="norms-inner">
+  <!-- ================= 04 · PICK A TOOL ================= -->
+  <section class="page picker" id="page4" data-page="4">
+    <div class="picker-inner">
       <p class="eyebrow reveal">
         <span class="pulse" aria-hidden="true"></span>
         <span class="eyebrow-strong">04</span>
+        <span>按需选工具</span>
+        <span class="slash">/</span>
+        <span>PICK A TOOL</span>
+      </p>
+
+      <!-- <h2 class="picker-title reveal" data-delay="1">
+        先看你要交出什么，<br>再决定点哪一个。
+      </h2> -->
+
+      <!-- <p class="picker-lede reveal" data-delay="2">
+        下面四类，是按「最后交出去的东西」分的。文档、图片、视频、代码，是哪一种，就点哪一种。
+      </p> -->
+      <p class="picker-tip reveal">点击下面任意一张，查看这一类工作的具体做法。</p>
+
+      <ul class="picker-grid">
+        <li class="reveal">
+          <a class="picker-card" href="#pick-office">
+            <span class="picker-no">01</span>
+            <h3>日常办公</h3>
+            <p>写、改、整理、汇总——交出去的是文档。</p>
+            <span class="picker-tags">周报 · 纪要 · 表格</span>
+          </a>
+        </li>
+        <li class="reveal" data-delay="1">
+          <a class="picker-card" href="#pick-design">
+            <span class="picker-no">02</span>
+            <h3>设计</h3>
+            <p>出图、改图、排版——交出去的是图片。</p>
+            <span class="picker-tags">海报 · 封面 · 商品图</span>
+          </a>
+        </li>
+        <li class="reveal" data-delay="2">
+          <a class="picker-card" href="#pick-video">
+            <span class="picker-no">03</span>
+            <h3>视频剪辑</h3>
+            <p>剪、配、补镜头——交出去的是视频。</p>
+            <span class="picker-tags">短视频 · 口播 · 字幕</span>
+          </a>
+        </li>
+        <li class="reveal" data-delay="3">
+          <a class="picker-card" href="#pick-code">
+            <span class="picker-no">04</span>
+            <h3>编程</h3>
+            <p>写脚本、搭页面、修 bug——交出去的是代码。</p>
+            <span class="picker-tags">小工具 · 网页 · 排错</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- <div class="picker-hint reveal" data-delay="3">
+        <h3>不确定选哪个？</h3>
+        <p>先问自己一句：最后交出去的是什么东西？一段文字就点办公，一张图就点设计，一条视频就点剪辑，一段代码就点编程。一个活跨两栏很常见——做海报既要文案也要图，那就先按「最难的那一步」选，另一半回头再补。</p>
+      </div> -->
+    </div>
+
+    <div class="picker-panels">
+
+      <div class="pick-top">
+        <div class="pick-tabs" aria-label="四类工作">
+          <button class="pick-tab" type="button" aria-pressed="true" data-pick="pick-office"><em>01</em>日常办公</button>
+          <button class="pick-tab" type="button" aria-pressed="false" data-pick="pick-design"><em>02</em>设计</button>
+          <button class="pick-tab" type="button" aria-pressed="false" data-pick="pick-video"><em>03</em>视频剪辑</button>
+          <button class="pick-tab" type="button" aria-pressed="false" data-pick="pick-code"><em>04</em>编程</button>
+        </div>
+        <button class="pick-back" type="button">← 返回四选一</button>
+      </div>
+
+      <!-- 01 · 日常办公 -->
+      <article class="pick-panel is-active" id="pick-office">
+        <header class="pick-panel-head">
+          <span class="pick-panel-no">01</span>
+          <h3>日常办公</h3>
+          <p class="pick-panel-line">交出去的是文档：周报、纪要、表格、公文。</p>
+        </header>
+
+        <ul class="pick-list">
+          <li>先备料——旧文档、录音、原始数据放在手边。</li>
+          <li>说清五件事——角色、目标、背景、限制、格式。</li>
+          <li>数字、日期、人名，拿到手自己核一遍。</li>
+        </ul>
+
+        <!-- 详情页接入位：office.html 建好后，把下一行注释打开 -->
+        <!-- <a class="pick-more" href="office.html">完整步骤 ↗</a> -->
+      </article>
+
+      <!-- 02 · 设计 -->
+      <article class="pick-panel" id="pick-design">
+        <header class="pick-panel-head">
+          <span class="pick-panel-no">02</span>
+          <h3>设计</h3>
+          <p class="pick-panel-line">交出去的是图片：海报、封面、插图、商品图。</p>
+        </header>
+
+        <ul class="pick-list">
+          <li>先备 2–3 张参考图，定好尺寸比例。</li>
+          <li>说清主体、风格、版式，以及不要出现什么。</li>
+          <li>先出四张小图，选定方向再放大。</li>
+          <li>手、字、反光，是最容易被看穿的三处。</li>
+        </ul>
+
+        <!-- 详情页接入位：design.html 建好后，把下一行注释打开 -->
+        <!-- <a class="pick-more" href="design.html">完整步骤 ↗</a> -->
+      </article>
+
+      <!-- 03 · 视频剪辑 -->
+      <article class="pick-panel" id="pick-video">
+        <header class="pick-panel-head">
+          <span class="pick-panel-no">03</span>
+          <h3>视频剪辑</h3>
+          <p class="pick-panel-line">交出去的是视频：短视频、口播、宣传片、空镜。</p>
+        </header>
+
+        <ul class="pick-list">
+          <li>定素材、目标时长、横屏还是竖屏。</li>
+          <li>先剪十秒看节奏，对了再整段套用。</li>
+          <li>口型、字幕、转场、音乐版权，逐个过一遍。</li>
+        </ul>
+
+        <!-- 详情页接入位：video.html 建好后，把下一行注释打开 -->
+        <!-- <a class="pick-more" href="video.html">完整步骤 ↗</a> -->
+      </article>
+
+      <!-- 04 · 编程 -->
+      <article class="pick-panel" id="pick-code">
+        <header class="pick-panel-head">
+          <span class="pick-panel-no">04</span>
+          <h3>编程</h3>
+          <p class="pick-panel-line">交出去的是能跑的代码：脚本、页面、接口、排错。</p>
+        </header>
+
+        <ul class="pick-list">
+          <li>给全环境、完整报错，再给一组输入和期望输出。</li>
+          <li>先要最小可运行版本，跑通了再加功能。</li>
+          <li>让它改代码前先备份，看清楚它有没有动你的文件。</li>
+        </ul>
+
+        <!-- 详情页接入位：code.html 建好后，把下一行注释打开 -->
+        <!-- <a class="pick-more" href="code.html">完整步骤 ↗</a> -->
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 05 · RESPONSIBLE USE ================= -->
+  <section class="page norms" id="page5" data-page="5">
+    <div class="norms-inner">
+      <p class="eyebrow reveal">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="eyebrow-strong">05</span>
         <span>使用规范</span>
         <span class="slash">/</span>
         <span>RESPONSIBLE USE</span>
@@ -326,7 +471,8 @@
   <a class="page-nav-item is-active" href="#top" aria-label="第 1 页：首页" aria-current="page"><em>01</em><i></i><span>首页</span></a>
   <a class="page-nav-item" href="#principle" aria-label="第 2 页：基本原理"><em>02</em><i></i><span>基本原理</span></a>
   <a class="page-nav-item" href="#page3" aria-label="第 3 页：使用场景"><em>03</em><i></i><span>使用场景</span></a>
-  <a class="page-nav-item" href="#page4" aria-label="第 4 页：使用规范"><em>04</em><i></i><span>使用规范</span></a>
+  <a class="page-nav-item" href="#page4" aria-label="第 4 页：按需选工具"><em>04</em><i></i><span>按需选工具</span></a>
+  <a class="page-nav-item" href="#page5" aria-label="第 5 页：使用规范"><em>05</em><i></i><span>使用规范</span></a>
 </nav>
 
 <footer class="site-footer">
