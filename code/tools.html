@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="编程的 AI 工具选择：按对话助手、IDE 助手、项目级 Agent、低代码原型四类分工，比较环境、可运行性、改动范围、安全与维护成本。">
+<meta name="theme-color" content="#07080a">
+<title>编程 · AI 工具选择</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
+</head>
+<body class="subpage subpage-code">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="page-head" data-num="04">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">编程</a>
+      <span>/</span><b aria-current="page">AI 工具选择</b></nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
+
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">04</span>
+      <span>编程</span>
+      <span class="slash">/</span>
+      <span>TOOL GUIDE</span>
+    </p>
+    <h1>先看活儿，<br><em>再挑工具</em></h1>
+    <p class="lede">编程工具大致分四类：对话式助手、IDE 内助手、能直接改项目的 Agent、低代码原型。先看任务边界和风险，再比较环境理解、可运行性、改动范围、测试、安全与维护成本。</p>
+    <p class="meta">阅读约 4 分钟 · 四类工具与六个判断点</p>
+  </header>
+
+  <main class="page-main" id="main">
+
+    <nav class="toc" aria-label="本页目录">
+      <p class="toc-title">本页目录</p>
+      <p class="toc-meta">3 节 · 约 4 分钟</p>
+      <ol>
+        <li><a href="#tasks">先分清四类编程任务</a></li>
+        <li><a href="#dimensions">真正要看的六个维度</a></li>
+        <li><a href="#tools">工具怎么分工</a></li>
+        </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <article class="content">
+
+      <section id="tasks" class="content-section">
+        <p class="section-no">01</p>
+        <h2>先分清四类编程任务</h2>
+        <p>
+          写代码也分很多种。补一个函数、搭一个页面、改一段接口、查一个只在生产环境出现的 bug，难度和风险完全不同。任务越靠近真实数据和线上环境，越不能把 AI 的输出直接复制上线。
+        </p>
+
+        <div class="task-list">
+          <section class="task-item">
+            <h3>小脚本与自动化</h3>
+            <p>
+              批量改文件名、整理表格、抓取公开数据，这类任务边界清楚，最适合让 AI 先写。只要输入输出明确，跑一遍就能知道对不对。
+            </p>
+            <p class="task-check">重点确认：输入路径、输出位置、是否覆盖原文件、异常时会不会中断。</p>
+          </section>
+
+          <section class="task-item">
+            <h3>页面与原型</h3>
+            <p>
+              落地页、后台界面、交互原型，AI 出得快，但很容易只做“看起来能用”的样子。状态、空数据、报错和窄屏，往往要自己补。
+            </p>
+            <p class="task-check">重点确认：响应式、表单校验、加载与空状态、是否接真实接口。</p>
+          </section>
+
+          <section class="task-item">
+            <h3>接口与数据处理</h3>
+            <p>
+              读写数据库、调用第三方 API、清洗数据，这类任务最怕“猜字段”。表结构、字段含义、权限和失败重试，都要先给全。
+            </p>
+            <p class="task-check">重点确认：字段定义、鉴权方式、错误处理、是否会改动生产数据。</p>
+          </section>
+
+          <section class="task-item">
+            <h3>排错与重构</h3>
+            <p>
+              只贴一句“报错了”，AI 只能猜。完整报错、运行环境、复现步骤和相关代码，缺一项都可能得到看似合理但无效的答案。
+            </p>
+            <p class="task-check">重点确认：能否稳定复现、改动范围是否可控、有没有测试能证明修好了。</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="dimensions" class="content-section">
+        <p class="section-no">02</p>
+        <h2>真正要看的六个维度</h2>
+        <p>
+          代码工具很容易用“生成速度”打动人，但真正影响交付的是下面六项。它们分别回答：能不能跑、能不能改、出了事能不能查。
+        </p>
+
+        <ul class="dimension-list">
+          <li>
+            <h3>环境与依赖</h3>
+            <p>是否知道你用的语言版本、框架、操作系统和包管理器；给出的安装命令和依赖版本能不能对得上。</p>
+          </li>
+          <li>
+            <h3>可运行性</h3>
+            <p>代码是完整可执行，还是只给了片段；入口、配置、环境变量和运行命令有没有交代清楚。</p>
+          </li>
+          <li>
+            <h3>可读性</h3>
+            <p>命名、结构和注释是否让人能接手；有没有为了“显得聪明”写出难以维护的抽象。</p>
+          </li>
+          <li>
+            <h3>测试与边界</h3>
+            <p>空值、超长输入、并发、超时和失败重试有没有考虑；有没有可以重复运行的测试或验证步骤。</p>
+          </li>
+          <li>
+            <h3>安全与权限</h3>
+            <p>会不会把密钥写进代码，会不会执行危险命令，是否触碰生产数据、文件系统或外部服务。</p>
+          </li>
+          <li>
+            <h3>维护成本</h3>
+            <p>依赖是不是过重，方案是否符合项目现有结构；以后换人接手，能不能看懂为什么这么写。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="tools" class="content-section">
+        <p class="section-no">03</p>
+        <h2>工具怎么分工</h2>
+        <p>
+          编程工具大致分四类：对话式助手、IDE 内助手、能直接改项目的 Agent、低代码原型工具。能力越强，越要看清它改了哪些文件。下面只按公开定位举例，不排座次。
+        </p>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <caption>编程工具的四类分工</caption>
+            <thead>
+              <tr>
+                <th scope="col">类型</th>
+                <th scope="col">常见工具</th>
+                <th scope="col">适合与注意</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">对话式助手</th>
+                <td>Claude、ChatGPT、DeepSeek、通义千问</td>
+                <td>适合解释概念、写片段、分析报错；要自己把代码放回项目里运行，注意不要贴密钥和客户数据。</td>
+              </tr>
+              <tr>
+                <th scope="row">IDE 内助手</th>
+                <td>GitHub Copilot、Cursor、通义灵码</td>
+                <td>适合补全、改写和局部问答；生成结果要过一遍 diff，别把不认识的依赖和配置一起提交。</td>
+              </tr>
+              <tr>
+                <th scope="row">项目级 Agent</th>
+                <td>Claude Code、Cursor Agent、Aider</td>
+                <td>能跨文件修改和运行命令，适合重构、迁移和批量修改；必须在版本控制下使用，先备份再放手。</td>
+              </tr>
+              <tr>
+                <th scope="row">低代码原型</th>
+                <td>v0、Bolt.new、Lovable</td>
+                <td>适合快速搭页面和交互原型；导出后要补工程结构、错误处理和真实接口，不适合直接上线。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          一个常见的组合是：先用对话式助手把方案和边界讨论清楚，再在 IDE 里小步实现，最后让 Agent 做重复性修改。不要一上来就把整个仓库交给 Agent，也不要在没有提交记录的情况下让它批量改文件。
+        </p>
+
+        <aside class="callout">
+          <h3>把选型结论写成一句话</h3>
+          <p>“先用对话助手确认方案，用 IDE 助手改局部，项目级 Agent 只做批量重构；所有改动先提交再动手。”工具越强，越要把边界和回退方式写进这句话里。</p>
+        </aside>
+      </section>
+
+      </article>
+  </main>
+
+  <footer class="page-foot">
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="index.html">
+        <span class="foot-kicker">返回</span><span class="foot-title"><strong>编程</strong></span></a>
+      <a href="guide.html">
+        <span class="foot-kicker">下一篇 / NEXT</span><span class="foot-title"><strong>使用说明</strong><span class="foot-arrow" aria-hidden="true">→</span></span></a>
+    </nav>
+    <div class="foot-base">
+      <p class="foot-note">本文按公开定位举例，不构成技术选型建议；具体能力、价格与授权以官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

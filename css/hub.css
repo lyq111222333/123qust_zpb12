@@ -1,0 +1,229 @@
+/* =========================================================
+   模块总览页 · 设计 / 视频剪辑 / 编程
+   依赖 style.css 的颜色与字体变量
+   ========================================================= */
+
+.hub-page{
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+/* 每个模块一组强调色：第一张卡 / 第二张卡 */
+.hub-design{
+  --hub-a: var(--pink);
+  --hub-b: var(--cyan);
+  --hub-a-soft: rgba(255,126,182,.38);
+  --hub-b-soft: rgba(126,232,255,.38);
+  background:
+    radial-gradient(70% 52% at 8% 0%, rgba(255,126,182,.10), rgba(255,126,182,0) 62%),
+    radial-gradient(58% 46% at 100% 100%, rgba(126,232,255,.07), rgba(126,232,255,0) 64%),
+    var(--bg);
+}
+.hub-video{
+  --hub-a: var(--cyan);
+  --hub-b: var(--lime);
+  --hub-a-soft: rgba(126,232,255,.38);
+  --hub-b-soft: rgba(216,255,79,.38);
+  background:
+    radial-gradient(70% 52% at 8% 0%, rgba(126,232,255,.10), rgba(126,232,255,0) 62%),
+    radial-gradient(58% 46% at 100% 100%, rgba(216,255,79,.07), rgba(216,255,79,0) 64%),
+    var(--bg);
+}
+.hub-code{
+  --hub-a: var(--lime);
+  --hub-b: var(--pink);
+  --hub-a-soft: rgba(216,255,79,.38);
+  --hub-b-soft: rgba(255,126,182,.38);
+  background:
+    radial-gradient(70% 52% at 8% 0%, rgba(216,255,79,.10), rgba(216,255,79,0) 62%),
+    radial-gradient(58% 46% at 100% 100%, rgba(255,126,182,.07), rgba(255,126,182,0) 64%),
+    var(--bg);
+}
+
+/* ---------- 顶部地址栏 ---------- */
+.hub-topbar{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px 28px; flex-wrap: wrap;
+  padding: 12px max(var(--pad), calc((100vw - var(--max)) / 2));
+  background: rgba(7,8,10,.86);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.hub-crumb{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .09em;
+  color: var(--dim);
+}
+.hub-crumb a{ color: var(--muted); transition: color .25s; }
+.hub-crumb a:hover{ color: var(--hub-a); }
+.hub-crumb i{ font-style: normal; color: var(--line-strong); }
+.hub-crumb b{ font-weight: 400; color: var(--ink); }
+.hub-back{
+  font-family: var(--mono); font-size: 12px; letter-spacing: .11em;
+  color: var(--muted); padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color .25s, border-color .25s;
+}
+.hub-back:hover{ color: var(--hub-a); border-bottom-color: var(--hub-a); }
+
+html{ scroll-padding-top: 82px; }
+
+/* ---------- 主体 ---------- */
+.hub-main{
+  max-width: var(--max); margin: 0 auto;
+  padding: calc(clamp(22px, 3.4vh, 36px) + 52px) var(--pad) clamp(64px, 9vh, 116px);
+}
+
+.hub-hero{ margin-top: clamp(22px, 3.4vh, 36px); max-width: 980px; }
+.hub-hero h1{
+  margin: 18px 0 0;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(40px, 5.8vw, 76px); line-height: 1.16; letter-spacing: -.055em;
+}
+.hub-hero h1 em{ font-style: normal; color: var(--hub-a); }
+.hub-lede{
+  margin-top: 20px; max-width: 62ch;
+  color: #b8bab6; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.95;
+}
+.hub-tags{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hub-tags span{
+  padding: 6px 11px; border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--muted);
+}
+.hub-tags span::before{ content: "·"; color: var(--hub-a); margin-right: 6px; }
+
+/* ---------- 两部分总览 ---------- */
+.hub-index{
+  margin-top: clamp(44px, 7vh, 80px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.hub-card{
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  min-height: 260px;
+  padding: clamp(24px, 3.2vh, 38px) clamp(22px, 2.4vw, 34px) clamp(22px, 3vh, 32px);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(255,255,255,.035), rgba(255,255,255,.006));
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.hub-card:hover{ border-color: var(--hub-a-soft); }
+.hub-card:nth-child(2):hover{ border-color: var(--hub-b-soft); }
+.hub-card:focus-visible{ outline: 1px solid var(--hub-a); outline-offset: 3px; }
+.hub-card:nth-child(2):focus-visible{ outline-color: var(--hub-b); }
+.hub-card::before{
+  content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(180deg, var(--hub-a), transparent);
+  opacity: .65;
+}
+.hub-card:nth-child(2)::before{
+  background: linear-gradient(180deg, var(--hub-b), transparent);
+}
+.hub-card-top{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.hub-no{
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--hub-a);
+}
+.hub-card:nth-child(2) .hub-no{ color: var(--hub-b); }
+.hub-go{
+  font-size: 14px; line-height: 1; color: var(--dim);
+  transition: color .25s, transform .25s;
+}
+.hub-card:hover .hub-go{ color: var(--hub-a); transform: translate(2px,-2px); }
+.hub-card:nth-child(2):hover .hub-go{ color: var(--hub-b); }
+.hub-card h2{
+  margin: 14px 0 0;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(26px, 2.6vw, 38px); line-height: 1.2; letter-spacing: -.04em;
+}
+.hub-en{
+  margin-top: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: var(--dim);
+}
+.hub-summary{
+  margin-top: 16px;
+  color: #b8bab6; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.9;
+}
+
+/* ---------- 阅读前判断 ---------- */
+.hub-brief{
+  margin-top: clamp(40px, 6vh, 70px);
+  padding-top: clamp(24px, 3.2vh, 34px);
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 34px);
+}
+.hub-brief span{
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: var(--hub-a);
+}
+.hub-brief div:nth-child(2) span{ color: var(--hub-b); }
+.hub-brief h3{
+  margin: 8px 0 10px;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(18px, 1.7vw, 22px); line-height: 1.3; letter-spacing: -.03em;
+}
+.hub-brief p{ color: #b8bab6; font-size: 13px; line-height: 1.9; }
+
+/* ---------- 页尾说明 ---------- */
+.hub-note{
+  margin-top: clamp(32px, 4.5vh, 54px); padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px 22px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--dim);
+}
+.hub-note a{ color: var(--muted); transition: color .25s; }
+.hub-note a:hover{ color: var(--hub-a); }
+
+/* ---------- 进入动画 ---------- */
+@keyframes hub-rise{
+  from{ opacity: 0; transform: translate3d(0, 18px, 0); }
+  to{ opacity: 1; transform: none; }
+}
+@keyframes hub-bar{
+  from{ transform: scaleY(0); }
+  to{ transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: no-preference){
+  .hub-topbar,
+  .hub-hero > *,
+  .hub-card,
+  .hub-brief > div,
+  .hub-note{ animation: hub-rise .78s cubic-bezier(.22,.61,.36,1) both; }
+  .hub-topbar{ animation-delay: .04s; }
+  .hub-hero > :nth-child(1){ animation-delay: .10s; }
+  .hub-hero > :nth-child(2){ animation-delay: .16s; }
+  .hub-hero > :nth-child(3){ animation-delay: .22s; }
+  .hub-hero > :nth-child(4){ animation-delay: .28s; }
+  .hub-card{ animation-delay: .38s; }
+  .hub-card + .hub-card{ animation-delay: .45s; }
+  .hub-brief > div:nth-child(1){ animation-delay: .52s; }
+  .hub-brief > div:nth-child(2){ animation-delay: .59s; }
+  .hub-brief > div:nth-child(3){ animation-delay: .66s; }
+  .hub-note{ animation-delay: .73s; }
+
+  .hub-card::before{
+    transform-origin: top;
+    animation: hub-bar .9s cubic-bezier(.22,.61,.36,1) both;
+    animation-delay: .52s;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px){
+  .hub-index{ grid-template-columns: 1fr; }
+  .hub-brief{ grid-template-columns: 1fr; gap: 22px; }
+  .hub-hero h1{ font-size: clamp(34px, 9vw, 52px); }
+}
+@media (max-width: 560px){
+  .hub-topbar{
+    position: static;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 0;
+  }
+  .hub-main{ padding-top: 20px; }
+  .hub-lede{ font-size: 13.5px; }
+}

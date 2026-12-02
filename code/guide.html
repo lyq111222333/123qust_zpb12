@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="编程的 AI 使用说明：先复现问题、给全环境和报错，再要最小可运行版本；本地验证、小步修改、看 diff、备份提交。">
+<meta name="theme-color" content="#07080a">
+<title>编程 · 使用说明</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
+</head>
+<body class="subpage subpage-code">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="page-head" data-num="04">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">编程</a>
+      <span>/</span><b aria-current="page">使用说明</b></nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
+
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">04</span>
+      <span>编程</span>
+      <span class="slash">/</span>
+      <span>HOW TO</span>
+    </p>
+    <h1>先让它跑起来，<br><em>再让它变好</em></h1>
+    <p class="lede">工具选好之后，代码能不能交付，取决于环境、报错和验证有没有交代清楚。这一页按“复现、提问、最小版本、本地验证、小步修改、备份留痕”的顺序，讲一套能复用的写码流程。</p>
+    <p class="meta">阅读约 5 分钟 · 从第一版到可交付</p>
+  </header>
+
+  <main class="page-main" id="main">
+
+    <nav class="toc" aria-label="本页目录">
+      <p class="toc-title">本页目录</p>
+      <p class="toc-meta">3 节 · 约 5 分钟</p>
+      <ol>
+        <li><a href="#workflow">一条可复用的写码流程</a></li>
+        <li><a href="#prompt">提示词要包含什么</a></li>
+        <li><a href="#checklist">交付前检查清单</a></li>
+      </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <article class="content">
+
+      <section id="workflow" class="content-section">
+        <p class="section-no">01</p>
+        <h2>一条可复用的写码流程</h2>
+        <p>
+          让 AI 写代码，最有效的是“小步走”。每一步都能运行、能验证、能回退，比一次生成几百行更可靠。
+        </p>
+
+        <ol class="step-list">
+          <li>
+            <h3>先复现，再提问</h3>
+            <p>把问题缩小到一段能稳定复现的代码或操作。说不清复现步骤时，先自己跑一遍，记录输入、操作和结果。</p>
+          </li>
+          <li>
+            <h3>给全环境和完整报错</h3>
+            <p>语言版本、框架、操作系统、依赖版本、运行命令，以及完整报错栈。不要只截最后一行，也不要把密钥贴进去。</p>
+          </li>
+          <li>
+            <h3>先要最小可运行版本</h3>
+            <p>先让它在你的环境里跑通，再谈优化和抽象。第一版可以丑，但入口、依赖和运行方式必须完整。</p>
+          </li>
+          <li>
+            <h3>本地跑通，补验证</h3>
+            <p>用真实输入跑一遍，再补一个空值、一个超长输入和一个失败场景。能重复运行的测试，比“我看了一遍”可靠。</p>
+          </li>
+          <li>
+            <h3>小步修改，先看 diff</h3>
+            <p>每次只改一个目标，改完看 diff：有没有动无关文件、有没有新增不明依赖、有没有删除原有逻辑。</p>
+          </li>
+          <li>
+            <h3>提交前备份和留痕</h3>
+            <p>在 git 里提交或至少复制一份原文件，写清这次改了什么、怎么验证。出了问题能回退，比事后解释有用。</p>
+          </li>
+        </ol>
+
+        <aside class="callout">
+          <h3>把流程串起来：修一个 CSV 导入报错</h3>
+          <p>先给报错、复现步骤和一份脱敏样例；让 AI 只改读取表头的那一段，不重写整个文件；本地跑通后补一个边界用例，看过 diff 再提交。最小改动、可回退，比一次生成一大段代码更可靠。</p>
+        </aside>
+      </section>
+
+      <section id="prompt" class="content-section">
+        <p class="section-no">02</p>
+        <h2>提示词要包含什么</h2>
+        <p>
+          代码提示词最重要的不是礼貌，而是约束。把环境、输入、期望输出和不能做的事说清楚，AI 才不容易自由发挥。
+        </p>
+
+        <section class="example-block">
+          <h3>让 AI 帮你排错</h3>
+          <p>
+            报错信息、复现步骤和相关代码要一起给。先让它解释原因，再让它给最小修改，不要一上来就重写整个文件。
+          </p>
+          <div class="example">
+            <p>“Python 3.11，Windows 11。下面这段脚本读取 CSV 后按部门汇总，运行到第 18 行报 KeyError: '部门'。CSV 前两行是标题和说明，真正的表头在第三行。请先解释报错原因，再给最小修改；不要重写整个文件，不要新增第三方依赖。修改后用一份三行的示例数据说明预期输出。”</p>
+          </div>
+          <p class="example-note">如果它开始改无关代码，停下来，把范围重新说一遍；不要在接受大段重写后再回头找问题。</p>
+        </section>
+
+        <section class="example-block">
+          <h3>让 AI 写一个页面</h3>
+          <p>
+            页面任务要说明技术栈、数据结构、交互状态和验收标准。只写“做一个好看的登录页”，最后通常要返工。
+          </p>
+          <div class="example">
+            <p>“用原生 HTML、CSS 和 JavaScript 做一个登录页，不引入框架。字段：邮箱、密码、记住我。状态：空、加载中、邮箱格式错误、密码错误、成功。桌面宽度 1280 下居中，窄屏单列。不能把密码写进 localStorage；提交用 fetch 调 /api/login。请先给完整文件和运行方式，再说明你做了哪些假设。”</p>
+          </div>
+          <p class="example-note">拿到代码后先本地打开，逐个触发四种状态；再看网络请求和控制台，不要只看截图。</p>
+        </section>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <p class="section-no">03</p>
+        <h2>交付前检查清单</h2>
+        <p>下面这份清单适合在提交或上线前过一遍。代码能跑只是起点，能不能维护、能不能回退同样重要。</p>
+
+        <ul class="checklist">
+          <li>语言、框架、依赖版本和运行命令是否写清</li>
+          <li>代码能否在干净环境里按说明跑起来</li>
+          <li>空值、超长输入、超时和失败场景是否验证</li>
+          <li>有没有测试或可重复的验证步骤</li>
+          <li>是否新增了不明依赖、权限或外部服务</li>
+          <li>密钥、令牌和客户数据是否被写进代码或日志</li>
+          <li>改动范围是否清楚，无关文件有没有被误改</li>
+          <li>是否有提交记录或备份，出问题能否回退</li>
+        </ul>
+
+        <aside class="callout">
+          <h3>一个够用的结论</h3>
+          <p>
+            AI 很适合做第一版、查报错和重复性修改，但它不知道你的生产环境、历史包袱和权限边界。把它当成一个写得很快、但需要 review 的同事：先给清楚上下文，再要最小改动；每步都在本地跑过、看过 diff、留好退路。这样用，省下来的时间才是真的。
+          </p>
+        </aside>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="tools.html">
+        <span class="foot-kicker">上一篇 / PREV</span><span class="foot-title"><strong>工具选择</strong></span></a>
+      <a href="index.html">
+        <span class="foot-kicker">返回</span><span class="foot-title"><strong>编程</strong><span class="foot-arrow" aria-hidden="true">→</span></span></a>
+    </nav>
+    <div class="foot-base">
+      <p class="foot-note">本文按公开定位举例，不构成技术选型建议；具体能力、价格与授权以官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="设计的 AI 使用说明：先定用途与参考，再写清提示词；生成后修局部、排版、校对，最后按交付清单检查尺寸、文字、授权与文件。">
+<meta name="theme-color" content="#07080a">
+<title>设计 · 使用说明</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
+</head>
+<body class="subpage subpage-design">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="page-head" data-num="02">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">设计</a>
+      <span>/</span><b aria-current="page">使用说明</b></nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
+
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">02</span>
+      <span>设计</span>
+      <span class="slash">/</span>
+      <span>HOW TO</span>
+    </p>
+    <h1>先定画面，<br><em>再动生成</em></h1>
+    <p class="lede">工具选好之后，真正决定成品的是用途、尺寸、参考和边界有没有先说清楚。这一页按“定方向、写提示词、生成与修图、交付检查”的顺序，讲一套能反复用的出图方法。</p>
+    <p class="meta">阅读约 5 分钟 · 从提示词到交付</p>
+  </header>
+
+  <main class="page-main" id="main">
+
+    <nav class="toc" aria-label="本页目录">
+      <p class="toc-title">本页目录</p>
+      <p class="toc-meta">3 节 · 约 5 分钟</p>
+      <ol>
+        <li><a href="#workflow">一条可复用的出图流程</a></li>
+        <li><a href="#prompt">提示词要写到什么程度</a></li>
+        <li><a href="#checklist">交付前检查清单</a></li>
+      </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <article class="content">
+
+      <section id="workflow" class="content-section">
+        <p class="section-no">01</p>
+        <h2>一条可复用的出图流程</h2>
+        <p>
+          出图最容易犯的错，是一上来就写一大段提示词，然后反复抽卡。更稳的顺序是先定用途和方向，再用小图试，最后才放大和修。
+        </p>
+
+        <ol class="step-list">
+          <li>
+            <h3>先定用途与尺寸</h3>
+            <p>是手机海报、电商主图、公众号封面，还是印刷物料？先确定画幅、分辨率、安全边和必须出现的信息。尺寸没定，后面选图很容易白做。</p>
+          </li>
+          <li>
+            <h3>找参考，并拆开说</h3>
+            <p>找 2–3 张同方向的参考图，分别拆解主体、构图、光线、色彩和质感。不要只说“高级感”，要说出是低饱和、侧逆光、留白多，还是材质粗糙。</p>
+          </li>
+          <li>
+            <h3>先出小图定方向</h3>
+            <p>先出四张低分辨率小图，比较构图和氛围，选定一张再放大。这样比直接生成四张大图更省时间，也更容易比较。</p>
+          </li>
+          <li>
+            <h3>放大后做局部修</h3>
+            <p>重点检查手、五官、文字、logo、边缘和重复纹理。能用局部重绘或扩图解决的，不要整张重生成；整张重来往往会丢掉已经对的部分。</p>
+          </li>
+          <li>
+            <h3>进设计软件完成交付</h3>
+            <p>加标题、价格、二维码和品牌信息，调整出血与色彩，导出所需格式。生成图只是素材，最终版式仍要在设计软件里完成。</p>
+          </li>
+        </ol>
+
+        <aside class="callout">
+          <h3>把流程串起来：一张课程海报</h3>
+          <p>做一张 1080×1440 的课程海报：先写清用途、尺寸、受众和必须出现的文字；用生成工具出三张只含背景和氛围的底图；选一张进设计软件排标题和二维码；最后检查安全边、字体授权和导出格式。整个过程不需要一次生成“完整海报”，把 AI 放在素材和方向上，交付会更稳。</p>
+        </aside>
+      </section>
+
+      <section id="prompt" class="content-section">
+        <p class="section-no">02</p>
+        <h2>提示词要写到什么程度</h2>
+        <p>
+          提示词不是越长越好。对设计任务来说，最有用的信息是：画什么、给谁看、什么构图、什么光线、什么风格，以及不要出现什么。中文标题和精确版式，建议留给后期。
+        </p>
+
+        <section class="example-block">
+          <h3>做一张活动海报的底图</h3>
+          <p>
+            先把用途、画幅和必须留白的位置说清楚，再描述画面。标题位置要预留出来，不要让主体占满整张图。
+          </p>
+          <div class="example">
+            <p>“为一场城市骑行活动做竖版海报底图，比例 3:4。画面主体是清晨城市街道上的骑行者，侧逆光，低饱和青灰色调，远处有轻微晨雾，构图右侧留出放标题的空白。风格接近纪实摄影，不要文字，不要 logo，不要夸张霓虹，不要人物正面特写。”</p>
+          </div>
+          <p class="example-note">生成后先看主体位置和留白，再决定是否放大；标题、日期和报名二维码进设计软件再加。</p>
+        </section>
+
+        <section class="example-block">
+          <h3>做一张商品图的背景</h3>
+          <p>
+            商品图不要让模型重画产品。更稳的做法，是用真实产品图做主体，让 AI 只生成背景和光影，再合成。
+          </p>
+          <div class="example">
+            <p>“为一张护肤品商品图生成背景，比例 1:1。浅米色石材台面，柔和侧光，背景干净，有轻微植物投影，整体接近自然光摄影。画面中央留空放产品，不要出现瓶身、文字、logo 或任何品牌标识，不要强反光，不要复杂道具。”</p>
+          </div>
+          <p class="example-note">合成时重点看产品边缘、投影方向和色温；如果背景光比产品亮太多，后期要压暗，不然会像贴上去的。</p>
+        </section>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <p class="section-no">03</p>
+        <h2>交付前检查清单</h2>
+        <p>下面这份清单可以在出图前看一遍，也可以在交付前逐项过。不是每一项都必须满足，但关键项要有明确答案。</p>
+
+        <ul class="checklist">
+          <li>用途、画幅、分辨率、安全边和出血是否确认</li>
+          <li>主体结构、比例和关键细节是否被生成改变</li>
+          <li>手、五官、文字、logo 和边缘是否有明显错误</li>
+          <li>中文标题、价格和卖点是否由人工排版并校对</li>
+          <li>品牌色、字体和视觉规范是否一致</li>
+          <li>生成图、字体、素材和肖像是否有可用授权</li>
+          <li>导出格式、色彩模式和文件大小是否适合投放</li>
+          <li>是否保留分层源文件和可修改版本</li>
+        </ul>
+
+        <aside class="callout">
+          <h3>一个够用的结论</h3>
+          <p>
+            设计里的 AI 更适合做“方向”和“素材”，不适合直接替你做最终版式。先把用途、尺寸和参考定清楚，用它快速试构图和氛围；选定方向后，再回到设计软件里加字、修图、对品牌。这样比反复抽卡更快，也更接近能交付的成品。
+          </p>
+        </aside>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="tools.html">
+        <span class="foot-kicker">上一篇 / PREV</span><span class="foot-title"><strong>工具选择</strong></span></a>
+      <a href="index.html">
+        <span class="foot-kicker">返回</span><span class="foot-title"><strong>设计</strong><span class="foot-arrow" aria-hidden="true">→</span></span></a>
+    </nav>
+    <div class="foot-base">
+      <p class="foot-note">本文按公开定位举例，不构成采购建议；产品能力、价格与授权条款以官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

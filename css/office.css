@@ -11,21 +11,42 @@
     var(--bg);
 }
 
+/* ---------- 顶部地址栏 ---------- */
+.office-topbar{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px 28px; flex-wrap: wrap;
+  padding: 12px max(var(--pad), calc((100vw - var(--max)) / 2));
+  background: rgba(7,8,10,.86);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
 /* ---------- 主体 ---------- */
 .office-main{
   max-width: var(--max); margin: 0 auto;
-  padding: clamp(22px, 3.4vh, 36px) var(--pad) clamp(64px, 9vh, 116px);
+  padding: calc(clamp(22px, 3.4vh, 36px) + 52px) var(--pad) clamp(64px, 9vh, 116px);
 }
 
 .office-crumb{
   display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .09em;
   color: var(--dim);
 }
 .office-crumb a{ color: var(--muted); transition: color .25s; }
 .office-crumb a:hover{ color: var(--lime); }
 .office-crumb i{ font-style: normal; color: var(--line-strong); }
 .office-crumb b{ font-weight: 400; color: var(--ink); }
+
+.office-back{
+  font-family: var(--mono); font-size: 12px; letter-spacing: .11em;
+  color: var(--muted); padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color .25s, border-color .25s;
+}
+.office-back:hover{ color: var(--lime); border-bottom-color: var(--lime); }
+
+html{ scroll-padding-top: 82px; }
 
 /* ---------- 页首 ---------- */
 .office-hero{ margin-top: clamp(22px, 3.4vh, 36px); max-width: 920px; }
@@ -97,6 +118,28 @@
   margin-top: 16px;
   color: #b8bab6; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.9;
 }
+/* ---------- 阅读前导读 ---------- */
+.office-brief{
+  margin-top: clamp(46px, 6vh, 72px);
+  padding-top: clamp(28px, 4vh, 42px);
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+.office-brief span{
+  display: block; margin-bottom: 12px;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .16em; color: var(--lime);
+}
+.office-brief h3{
+  margin: 0 0 10px;
+  font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); font-weight: 600;
+  line-height: 1.3; letter-spacing: -.02em;
+}
+.office-brief p{
+  margin: 0; max-width: 31ch;
+  font-size: 13px; line-height: 1.9; color: #92968f;
+}
+
 /* ---------- 页尾说明 ---------- */
 .office-note{
   margin-top: clamp(32px, 4.5vh, 54px); padding-top: 20px;
@@ -122,6 +165,7 @@
   .office-crumb,
   .office-hero > *,
   .office-card,
+  .office-brief,
   .office-note{
     animation: office-rise .78s cubic-bezier(.22,.61,.36,1) both;
   }
@@ -132,7 +176,8 @@
   .office-hero > :nth-child(4){ animation-delay: .31s; }
   .office-card{ animation-delay: .40s; }
   .office-card + .office-card{ animation-delay: .47s; }
-  .office-note{ animation-delay: .55s; }
+  .office-brief{ animation-delay: .54s; }
+  .office-note{ animation-delay: .61s; }
 
   .office-card::before{
     transform-origin: top;
@@ -144,9 +189,17 @@
 /* ---------- 响应式 ---------- */
 @media (max-width: 860px){
   .office-index{ grid-template-columns: 1fr; }
+  .office-brief{ grid-template-columns: 1fr; gap: 28px; }
   .office-hero h1{ font-size: clamp(34px, 9vw, 52px); }
 }
 @media (max-width: 560px){
+  .office-topbar{
+    position: static;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 0;
+  }
   .office-main{ padding-top: 20px; }
   .office-lede{ font-size: 13.5px; }
 }

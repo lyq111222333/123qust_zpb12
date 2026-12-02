@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="视频剪辑的 AI 使用说明：先定平台与节奏，再写脚本分镜；用十秒样片验证，粗剪、字幕、音效和终审逐项检查。">
+<meta name="theme-color" content="#07080a">
+<title>视频剪辑 · 使用说明</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
+</head>
+<body class="subpage subpage-video">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="page-head" data-num="03">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">视频剪辑</a>
+      <span>/</span><b aria-current="page">使用说明</b></nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
+
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">03</span>
+      <span>视频剪辑</span>
+      <span class="slash">/</span>
+      <span>HOW TO</span>
+    </p>
+    <h1>先定节奏，<br><em>再让 AI 剪</em></h1>
+    <p class="lede">工具定下来之后，片子好不好仍取决于主张、节奏和镜头顺序。这一页按“定平台、写分镜、做十秒样片、粗剪与字幕、终审导出”的顺序，讲一套能复用的剪辑流程。</p>
+    <p class="meta">阅读约 5 分钟 · 从脚本到导出</p>
+  </header>
+
+  <main class="page-main" id="main">
+
+    <nav class="toc" aria-label="本页目录">
+      <p class="toc-title">本页目录</p>
+      <p class="toc-meta">3 节 · 约 5 分钟</p>
+      <ol>
+        <li><a href="#workflow">一条可复用的剪辑流程</a></li>
+        <li><a href="#prompt">脚本与提示词怎么写</a></li>
+        <li><a href="#checklist">交付前检查清单</a></li>
+      </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
+    </nav>
+
+    <article class="content">
+
+      <section id="workflow" class="content-section">
+        <p class="section-no">01</p>
+        <h2>一条可复用的剪辑流程</h2>
+        <p>
+          视频最怕一开始就埋头生成。先把片长、画幅和一句话主张定下来，再决定哪些镜头要拍、哪些可以生成、哪些用素材库。
+        </p>
+
+        <ol class="step-list">
+          <li>
+            <h3>定平台、时长和画幅</h3>
+            <p>是竖屏短视频、横屏宣传片，还是长视频访谈？先确定画幅、目标时长、字幕安全区和投放平台，再谈风格。</p>
+          </li>
+          <li>
+            <h3>写一句话主张和分镜</h3>
+            <p>用一句话说清这条片子要让观众记住什么，再拆成 5–8 个镜头。每个镜头写清景别、动作、时长和要传达的信息。</p>
+          </li>
+          <li>
+            <h3>先做十秒样片</h3>
+            <p>先剪出开头十秒，确认节奏、字幕大小、音乐情绪和画面风格。十秒不对，后面整段套用只会放大问题。</p>
+          </li>
+          <li>
+            <h3>准备或生成素材</h3>
+            <p>能拍就拍，拍不到再生成。生成镜头要和原片的光线、色温、运动方向对齐；同一场景尽量一次多出几条，方便挑。</p>
+          </li>
+          <li>
+            <h3>粗剪、字幕和音效</h3>
+            <p>先按信息顺序粗剪，再逐句校对字幕，最后铺音乐和音效。不要在粗剪阶段就精修转场，结构一变，前面的细活全白做。</p>
+          </li>
+          <li>
+            <h3>终审与导出</h3>
+            <p>完整看一遍，检查错字、黑帧、音画不同步、音量忽大忽小和平台裁切。导出前确认分辨率、帧率、码率和封面。</p>
+          </li>
+        </ol>
+
+        <aside class="callout">
+          <h3>把流程串起来：一条 30 秒口播</h3>
+          <p>先写一句主张和五个镜头；真人拍三段、生成两个空镜；先剪十秒样片确认节奏，再补字幕、音乐和封面；导出前逐句核对字幕和音量。生成镜头只补缺口，不替代能拍到的真实画面，也不要在粗剪阶段就精修转场。</p>
+        </aside>
+      </section>
+
+      <section id="prompt" class="content-section">
+        <p class="section-no">02</p>
+        <h2>脚本与提示词怎么写</h2>
+        <p>
+          视频提示词要先说镜头做什么，再说观众看到什么。不要只写“电影感”“高级感”，要落到景别、动作、光线、时长和运动方式。
+        </p>
+
+        <section class="example-block">
+          <h3>写一条口播脚本</h3>
+          <p>
+            先给受众、时长和必须讲到的点，再限定口语程度。让 AI 先出结构，确认后再扩写，比一次生成整篇更好改。
+          </p>
+          <div class="example">
+            <p>“写一条 60 秒口播脚本，面向刚开始用 AI 做设计的同事。开头用一个常见误区抓住注意力，中间讲清‘先定用途、再找参考、最后生成’三步，结尾给一句行动建议。要求：口语，句子短，不用行业黑话；每段不超过三句；不要编造数据和产品价格。”</p>
+          </div>
+          <p class="example-note">拿到脚本后先自己读一遍，拗口的地方直接改；口播的停顿和重音，AI 替不了。</p>
+        </section>
+
+        <section class="example-block">
+          <h3>生成一个补拍空镜</h3>
+          <p>
+            补拍镜头最重要的是接戏。把原片的场景、光线、色调和运动方式写进去，再明确不要出现什么。
+          </p>
+          <div class="example">
+            <p>“生成一个 5 秒空镜：傍晚城市街角的咖啡店门口，镜头从行人背后缓慢向前推，暖色路灯和店内冷光混在一起，浅景深，手持轻微晃动。比例 16:9，画面里不要出现文字、logo 和正脸人物，不要快速运镜。”</p>
+          </div>
+          <p class="example-note">生成后先和原片并排看，重点对色温和运动速度；接不上就换镜头，不要硬调。</p>
+        </section>
+      </section>
+
+      <section id="checklist" class="content-section">
+        <p class="section-no">03</p>
+        <h2>交付前检查清单</h2>
+        <p>下面这份清单可以在粗剪完成后过一遍，也可以在导出前逐项确认。视频的问题往往不是“不好看”，而是错字、音画不同步和授权不清。</p>
+
+        <ul class="checklist">
+          <li>平台、画幅、时长、帧率和码率是否确认</li>
+          <li>开头三秒是否建立期待，信息顺序是否清楚</li>
+          <li>字幕是否逐句校对，专有名词和数字是否正确</li>
+          <li>音画是否同步，音量是否忽大忽小</li>
+          <li>生成镜头与原片的光线、色调、运动是否接得上</li>
+          <li>音乐、音效、素材、数字人形象和声音是否有授权</li>
+          <li>品牌露出、二维码、联系方式是否完整可读</li>
+          <li>封面、标题和简介是否与正片一致</li>
+          <li>是否完整看过一遍，没有黑帧、卡顿和导出错误</li>
+        </ul>
+
+        <aside class="callout">
+          <h3>一个够用的结论</h3>
+          <p>
+            AI 能帮你更快地补镜头、转写、加字幕，但片子好不好，仍取决于主张是否清楚、节奏是否成立。先把十秒样片做对，再批量生成和精剪；能拍的镜头尽量拍，生成镜头只用来补缺口。这样成片更稳，也更容易通过品牌和版权审核。
+          </p>
+        </aside>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="tools.html">
+        <span class="foot-kicker">上一篇 / PREV</span><span class="foot-title"><strong>工具选择</strong></span></a>
+      <a href="index.html">
+        <span class="foot-kicker">返回</span><span class="foot-title"><strong>视频剪辑</strong><span class="foot-arrow" aria-hidden="true">→</span></span></a>
+    </nav>
+    <div class="foot-base">
+      <p class="foot-note">本文按公开定位举例，不构成采购建议；产品能力、价格与授权条款以官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

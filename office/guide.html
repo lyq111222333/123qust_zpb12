@@ -4,28 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="日常办公里的 AI 使用说明：备料、说清要求、核对结果，把活交给 AI 时少走弯路。">
+<meta name="theme-color" content="#07080a">
 <title>使用说明 · 日常办公</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
 </head>
-<body>
+<body class="subpage subpage-guide">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="page">
 
-  <header class="page-head">
-    <nav class="breadcrumb" aria-label="面包屑">
-      <a href="index.html">首页</a><span>/</span><a href="index.html#page4">工具选择</a><span>/</span><a href="office.html">日常办公</a><span>/</span><b>使用说明</b>
-    </nav>
+  <header class="page-head" data-num="02">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">日常办公</a><span>/</span><b aria-current="page">使用说明</b>
+      </nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
 
-    <p class="eyebrow">02 / 使用说明</p>
-    <h1>把要求说清楚，<br>把结果核准确</h1>
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">02</span>
+      <span>使用说明</span>
+      <span class="slash">/</span>
+      <span>HOW TO ASK</span>
+    </p>
+    <h1>把要求说清楚，<br><em>把结果核准确</em></h1>
     <p class="lede">
-      同一个工具，有人用得很顺，有人觉得它总在说废话。差别往往不在工具，而在交活的方式：材料给全了没有，要求说清楚了没有，结果拿回来有没有核。这一页按“备料、交代、修改、核对”四步，讲一套日常办公里能反复使用的做法。
+      同一个工具，有人用得很顺，有人觉得它总在说废话。差别往往不在工具，而在交活的方式：材料给全了没有，要求说清楚了没有，结果拿回来核了没有。这一页按“备料、交代、修改、核对”四步，讲一套日常办公里能反复用的做法。
     </p>
     <p class="meta">阅读约 9 分钟 · 适用于写作、表格、纪要与演示</p>
   </header>
 
-  <main class="page-main">
+  <main class="page-main" id="main">
 
     <nav class="toc" aria-label="本页目录">
       <p class="toc-title">本页目录</p>
+      <p class="toc-meta">8 节 · 约 9 分钟</p>
       <ol>
         <li><a href="#prepare">先备料，再开口</a></li>
         <li><a href="#five">五件事，把要求说清楚</a></li>
@@ -36,6 +54,7 @@
         <li><a href="#template">一个可复用的模板</a></li>
         <li><a href="#checklist">交付前检查清单</a></li>
       </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
     </nav>
 
     <article class="content">
@@ -44,19 +63,19 @@
         <p class="section-no">01</p>
         <h2>先备料，再开口</h2>
         <p>
-          很多人一上来就写“帮我写个周报”，然后嫌结果空。问题通常不在写作能力，而在材料太少。AI 不知道你这周做了什么、给谁看、哪些事能写、哪些事不能写，只能按常见套路补，最后看起来像模板。
+          很多人一上来就说“帮我写个周报”，然后嫌结果空。问题通常不在写作能力，而在材料太少：AI 不知道你这周做了什么、给谁看、哪些能写、哪些不能写，只能按常见套路补，最后自然就成了模板。
         </p>
-        <p>交活之前，先把下面几样东西放在手边：</p>
+        <p>交活之前，先把下面几样放在手边：</p>
 
         <ul class="material-list">
-          <li><b>原始材料</b>：工作记录、会议转写、表格、旧文档、聊天记录里的事实。</li>
+          <li><b>原始材料</b>：工作记录、会议转写、表格、旧文档，以及聊天记录里的事实。</li>
           <li><b>参考样式</b>：以前写过的周报、模板、公司常用的格式。</li>
           <li><b>口径与来源</b>：数字从哪来，按什么统计，哪个版本是最新的。</li>
           <li><b>交付要求</b>：给谁看、多长、什么时候要、要不要配表或配图。</li>
         </ul>
 
         <p>
-          材料不一定要很完整，但要能支撑你让它写的那部分。缺数据就明确说“没有数据的地方不要补”，比让它猜更可靠。涉及敏感信息的内容，先按后面的“敏感信息”一节处理。
+          材料不必很完整，但得撑得住你让它写的那部分。缺数据就直说“没有数据的地方不要补”，比让它猜可靠。涉及敏感信息，先按后面“敏感信息”一节处理。
         </p>
       </section>
 
@@ -64,7 +83,7 @@
         <p class="section-no">02</p>
         <h2>五件事，把要求说清楚</h2>
         <p>
-          日常办公不需要很复杂的提示词。把角色、目标、背景、限制、格式这五件事讲明白，通常就够用了。它们分别回答：让 AI 以什么身份写、要交付什么、在什么情况下写、不能怎么做、做成什么样。
+          日常办公用不着复杂的提示词。把角色、目标、背景、限制、格式这五件事讲明白，通常就够了。它们分别回答：让 AI 以什么身份写、要交付什么、在什么情况下写、不能怎么做、做成什么样。
         </p>
 
         <div class="table-wrap">
@@ -108,7 +127,7 @@
         </div>
 
         <p>
-          如果结果要对外使用，再加一句核对要求，例如“数字和日期逐条标出来源，无法确认的写‘待核’”。这句话不会让结果自动变对，但会减少它把不确定的内容写得像确定的一样。
+          结果要对外使用，再加一句核对要求，比如“数字和日期逐条标出来源，无法确认的写‘待核’”。这句话不会让结果自动变对，但能减少它把不确定的内容写得像确定的一样。
         </p>
       </section>
 
@@ -116,7 +135,7 @@
         <p class="section-no">03</p>
         <h2>四类办公任务的写法</h2>
         <p>
-          下面四个例子都来自日常办公，写法不复杂，重点是把材料、限制和输出结构交代清楚。可以按自己的情况删改，不必照抄。
+          下面四个例子都来自日常办公，写法不复杂，重点是把材料、限制和输出结构说明白。可以按自己的情况删改，不必照抄。
         </p>
 
         <section class="example-block">
@@ -138,7 +157,7 @@
           <div class="example">
             <p>“你是数据整理助手。根据下面这份报名名单，按部门汇总人数，并标出重复的手机号。不要修改原始数据，新增一列写判断依据。输出一张表，只保留部门、人数、重复号码后四位。没有把握的地方标‘待核’，不要猜。”</p>
           </div>
-          <p class="example-note">上传前先脱敏；如果工具不支持表格计算，就让它给公式或处理步骤，再自己回表里验证。</p>
+          <p class="example-note">上传前先脱敏；如果工具不支持表格计算，就让它给公式或处理步骤，再自己回表里核对。</p>
         </section>
 
         <section class="example-block">
@@ -168,7 +187,7 @@
         <p class="section-no">04</p>
         <h2>追问与修改</h2>
         <p>
-          第一次输出不理想很正常。有效的追问，不是反复说“再改改”，而是指出具体位置、给出判断标准，并且一次只改一类问题。
+          第一次输出不理想，很正常。有效的追问，不是反复说“再改改”，而是指出具体位置、给出判断标准，并且一次只改一类问题。
         </p>
 
         <ol class="step-list">
@@ -182,7 +201,7 @@
           </li>
           <li>
             <h3>一次改一类问题</h3>
-            <p>这一轮只改事实，下一轮再改语气和长度。同时提五类要求，模型容易顾此失彼。</p>
+            <p>这一轮只改事实，下一轮再改语气和长度。一次提五类要求，模型容易顾此失彼。</p>
           </li>
           <li>
             <h3>给它对照标准</h3>
@@ -199,7 +218,7 @@
         <p class="section-no">05</p>
         <h2>拿到结果后怎么核</h2>
         <p>
-          AI 的输出看起来越顺，越容易让人跳过核对。涉及数字、日期、人名、引用和结论的内容，建议固定检查下面几项。花几分钟，能避免很多返工。
+          AI 的输出越顺，越容易让人跳过核对。涉及数字、日期、人名、引用和结论的内容，建议固定检查下面几项。花几分钟，能少很多返工。
         </p>
 
         <div class="table-wrap">
@@ -236,14 +255,14 @@
               <tr>
                 <th scope="row">格式与交付</th>
                 <td>打开导出的文件实际看一遍</td>
-                <td>表格错列、标题层级乱、字体或图片丢失</td>
+                <td>表格错位、标题层级乱、字体或图片丢失</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p>
-          核对时不必平均用力。对外材料、涉及金额或人事的内容，重点查；内部草稿可以先看结构。无论如何，最后签字或发送的人，仍然要对内容负责。
+          核对不必平均用力。对外材料、涉及金额或人事的内容，重点查；内部草稿可以先看结构。无论如何，最后签字或发送的人，仍然要对内容负责。
         </p>
       </section>
 
@@ -251,7 +270,7 @@
         <p class="section-no">06</p>
         <h2>敏感信息先处理</h2>
         <p>
-          办公材料里经常夹着不该外传的信息。上传之前，先判断这份内容是否必须原样给工具，能不能删、能不能换、能不能只在本地处理。
+          办公材料里常夹着不该外传的信息。上传之前，先判断这份内容是否必须原样给工具，能不能删、能不能换、能不能只在本地处理。
         </p>
 
         <ul class="material-list">
@@ -262,7 +281,7 @@
         </ul>
 
         <p>
-          常见的处理方式有四种：删掉不必要的字段；用“某客户”“某项目”代替真实名称；把长材料缩成只保留结构的样例；使用公司批准的本地或企业版工具。不同产品对数据留存和训练的安排不一样，具体要看条款和设置，不能一概而论。
+          常见的处理方式有四种：删掉不必要的字段；用“某客户”“某项目”代替真实名称；把长材料缩成只保留结构的样例；使用公司批准的本地或企业版工具。不同产品对数据留存和训练的安排不一样，具体得看条款和设置，没法一概而论。
         </p>
 
         <aside class="callout warn">
@@ -275,7 +294,7 @@
         <p class="section-no">07</p>
         <h2>一个可复用的模板</h2>
         <p>
-          下面这个模板覆盖了五件事。日常使用时，不必每次写满，按任务删减即可。材料多的时候，把原始内容放在最后，前面先写要求，模型更容易抓住重点。
+          下面这个模板把五件事按顺序排好，最后加了一项核对。日常用不着每次写满，按任务删减就行。材料多的时候，把原始内容放在最后，前面先写要求，模型更容易抓住重点。
         </p>
 
         <dl class="template-list">
@@ -294,7 +313,7 @@
         </dl>
 
         <p>
-          模板只是起点。真正影响结果的，是材料是否真实、要求是否具体，以及你有没有花时间核对。工具可以帮你写得快，但不能替你承担判断。
+          模板只是起点。真正影响结果的，是材料真不真实、要求具不具体，以及你肯不肯花时间核对。工具可以帮你写得快，但不能替你承担判断。
         </p>
       </section>
 
@@ -326,11 +345,23 @@
   </main>
 
   <footer class="page-foot">
-    <nav class="page-nav" aria-label="页间导航">
-      <a href="office-products.html">← 上一篇：AI 产品选择</a>
-      <a href="office.html">返回日常办公 →</a>
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="products.html">
+        <span class="foot-kicker">上一篇 / PREV</span>
+        <span class="foot-title"><span class="foot-arrow" aria-hidden="true">←</span><strong>AI 产品选择</strong></span>
+      </a>
+      <a href="index.html">
+        <span class="foot-kicker">返回</span>
+        <span class="foot-title"><strong>日常办公</strong></span>
+      </a>
     </nav>
-    <p class="foot-note">本文为方法说明；具体功能、价格与数据条款以所用产品的官方说明为准。</p>
+    <div class="foot-base">
+      <p class="foot-note">本文为方法说明；具体功能、价格与数据条款以所用产品的官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
   </footer>
 
 </div>

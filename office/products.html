@@ -4,28 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="日常办公里的 AI 产品选择：先分清任务，再按生态、预算和具体工具做取舍。">
+<meta name="theme-color" content="#07080a">
 <title>AI 产品选择 · 日常办公</title>
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=9">
+<script src="../js/subpage.js?v=2" defer></script>
 </head>
-<body>
+<body class="subpage subpage-products">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="page">
 
-  <header class="page-head">
-    <nav class="breadcrumb" aria-label="面包屑">
-      <a href="index.html">首页</a><span>/</span><a href="index.html#page4">工具选择</a><span>/</span><a href="office.html">日常办公</a><span>/</span><b>AI 产品选择</b>
-    </nav>
+  <header class="page-head" data-num="01">
+    <div class="head-top">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span>/</span><a href="../index.html#page4">工具选择</a><span>/</span><a href="index.html">日常办公</a><span>/</span><b aria-current="page">AI 产品选择</b>
+      </nav>
+      <a class="head-back" href="index.html">← 返回</a>
+    </div>
 
-    <p class="eyebrow">01 / AI 产品选择</p>
-    <h1>先看活儿，<br>再看工具</h1>
-    <p class="lede">
-      办公场景里的 AI 产品很多，名字、功能和价格都在变。与其追着榜单换工具，不如先把自己的任务拆清楚：要它写、要它算、要它整理，还是要它做演示。任务不同，合适的工具也不同。这一页按任务给出一套选型方法，也会举一些具体产品作参照；不排座次，具体能力仍以自己试用和官方说明为准。
+    <p class="eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="eyebrow-strong">01</span>
+      <span>AI 产品选择</span>
+      <span class="slash">/</span>
+      <span>PRODUCT GUIDE</span>
     </p>
-    <p class="meta">阅读约 10 分钟 · 方法说明 + 产品举例，不构成采购建议</p>
+    <h1>先看活儿，<br><em>再看工具</em></h1>
+    <p class="lede">
+      办公场景里的 AI 产品很多，名字、功能和价格也一直在变。与其追着榜单换工具，不如先把要做的事拆清楚：是写、是算、是整理，还是做演示。事情不同，合适的工具就不同。这一页按“拆任务、看工具、定取舍”的顺序给一套方法，也会举一些具体产品作参照；不排座次，具体能力仍以自己试用和官方说明为准。
+    </p>
+    <p class="meta">阅读约 10 分钟 · 方法说明与产品举例，不构成采购建议</p>
   </header>
 
-  <main class="page-main">
+  <main class="page-main" id="main">
 
     <nav class="toc" aria-label="本页目录">
       <p class="toc-title">本页目录</p>
+      <p class="toc-meta">8 节 · 约 10 分钟</p>
       <ol>
         <li><a href="#tasks">先分清四类办公任务</a></li>
         <li><a href="#dimensions">真正要比的六个维度</a></li>
@@ -36,6 +54,7 @@
         <li><a href="#mistakes">常见的五个判断误区</a></li>
         <li><a href="#checklist">选型清单</a></li>
       </ol>
+      <div class="toc-progress" aria-hidden="true"><i></i></div>
     </nav>
 
     <article class="content">
@@ -44,14 +63,14 @@
         <p class="section-no">01</p>
         <h2>先分清四类办公任务</h2>
         <p>
-          “办公”不是一个任务，而是一组差别很大的活。写周报和整理表格，看起来都在电脑上完成，对工具的要求却完全不同。选型之前，先把手里的活分成下面四类，后面的比较才有意义。
+          “办公”从来不是一件事，而是一组差别很大的活。写周报和整理表格都在电脑上完成，对工具的要求却完全不同。选型之前，先把手里的活分成下面四类，后面的比较才有意义。
         </p>
 
         <div class="task-list">
           <section class="task-item">
             <h3>文字生产</h3>
             <p>
-              周报、通知、方案、邮件、致辞，主要看表达是否清楚、语气是否合适、结构是否完整。这类任务对“写得像不像人”比较敏感，也需要工具能按指定格式输出。
+              周报、通知、方案、邮件、致辞，看的是表达是否清楚、语气是否合适、结构是否完整。这类任务对“写得像不像人”很敏感，也要求工具能按指定格式输出。
             </p>
             <p class="task-check">重点确认：中文是否自然、能否按要求控制长度、是否方便逐段修改。</p>
           </section>
@@ -59,7 +78,7 @@
           <section class="task-item">
             <h3>表格与数据</h3>
             <p>
-              清洗名单、写公式、汇总多张表、做图表，属于另一类工作。它不只看“能不能生成文字”，还要看能否理解表头、处理空值和重复项，以及计算过程是否可复核。
+              清洗名单、写公式、汇总多张表、做图表，是另一类工作。它不只要“能生成文字”，还要能理解表头、处理空值和重复项，计算过程也得经得起复核。
             </p>
             <p class="task-check">重点确认：能否读取附件、公式和结果是否可验证、出错时能否定位到具体单元格。</p>
           </section>
@@ -86,21 +105,21 @@
         <p class="section-no">02</p>
         <h2>真正要比的六个维度</h2>
         <p>
-          产品介绍页通常会把功能列得很长。实际选型时，不需要逐条对比，抓住下面六项就够做一次初步判断。它们分别对应“能不能干”“干得好不好”“用不用得起”和“能不能放心用”。
+          产品介绍页通常会把功能列得很长。实际选型时不必逐条对比，抓住下面六项，就能做一次初步判断。它们分别回答：能不能干、干得好不好、用不用得起、能不能放心用。
         </p>
 
         <ol class="dimension-list">
           <li>
             <h3>任务匹配度</h3>
-            <p>先看它最擅长什么，而不是看它什么都能做。一个擅长写长文的工具，未必擅长处理表格；一个会议转写工具，也未必能改好一份汇报稿。</p>
+            <p>先看它最擅长什么，而不是看它“什么都能做”。一个擅长写长文的工具，未必擅长处理表格；一个会议转写工具，也未必能改好一份汇报稿。</p>
           </li>
           <li>
             <h3>中文与长文本</h3>
-            <p>中文表达是否自然，长材料会不会丢重点，前后口径是否一致，这些都需要用真实材料试。只读产品说明，很难判断。</p>
+            <p>中文表达是否自然，长材料会不会丢重点，前后口径是否一致，这些都得用真实材料试。只看产品说明，很难判断。</p>
           </li>
           <li>
             <h3>文件与表格处理</h3>
-            <p>能不能直接读附件，支持哪些格式，表格公式会不会算错，导出后排版是否还完整。办公场景里，这些细节经常比“生成速度”更重要。</p>
+            <p>能不能直接读附件，支持哪些格式，表格公式会不会算错，导出后排版是否还完整。在办公场景里，这些细节往往比“生成速度”更重要。</p>
           </li>
           <li>
             <h3>可核对性</h3>
@@ -121,11 +140,11 @@
         <p class="section-no">03</p>
         <h2>三类常见产品形态</h2>
         <p>
-          市面上的办公 AI 大致可以归为三类。它们不是互相替代的关系，很多团队会同时用两三类工具，分别处理不同的环节。
+          市面上的办公 AI 大致分三类。它们不是互相替代的关系，很多团队会同时用上两三类，各管一个环节。
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" border="1" cellpadding="8">
+          <table class="compare-table">
             <caption>三类办公 AI 的典型分工</caption>
             <thead>
               <tr>
@@ -159,7 +178,7 @@
         </div>
 
         <p>
-          一个常见的组合是：通用助手负责起稿和改写，办公套件内置功能负责在文档里做局部调整，垂直工具负责会议或表格这类专门环节。例如用 DeepSeek 起稿、在 WPS 里用 AI 改局部、会后用飞书妙记出纪要。工具越多，交接成本越高，所以不必一开始就配齐。
+          一个常见的组合是：通用助手起稿、改稿，办公套件内置 AI 在文档里做局部调整，垂直工具处理会议、表格这类专门环节。比如用 DeepSeek 起稿，在 WPS 里用 AI 改局部，会后用飞书妙记出纪要。工具越多，交接成本越高，不必一开始就配齐。
         </p>
       </section>
 
@@ -167,9 +186,9 @@
         <p class="section-no">04</p>
         <h2>按任务看具体工具</h2>
         <p>
-          下面按五类常见的办公场景，列出一些会被拿来比较的产品。前四类对应前面的四类办公任务，最后一类更偏团队基础设施。这里只作举例，不排座次，也不代表每一款都适合你的团队；同一款产品在不同版本、不同套餐里的能力差别可能很大。下面的判断来自公开定位和常见用法，不是实测排名。
+          下面按五类办公场景，列一些常被拿来比较的产品。前四类对应前面的四类任务，最后一类更偏团队基础设施。这里只作举例，不排座次，也不代表每一款都适合你的团队；同一款产品换个版本或套餐，能力可能差不少。下面的判断来自公开定位和常见用法，不是实测排名。
         </p>
-        <p class="tool-quick"><b>先给一个省事的起点：</b>中文写作先用 DeepSeek 或豆包；长文档用 Kimi；表格用 WPS AI 或 Microsoft 365 Copilot；会议用飞书妙记或通义听悟；演示用 Gamma 或 Canva。下面再解释为什么。</p>
+        <p class="tool-quick"><b>如果不想一上来就研究参数，可以先从这个组合试起：</b>中文写作先用 DeepSeek 或豆包；长文档用 Kimi；表格用 WPS AI 或 Microsoft 365 Copilot；会议用飞书妙记或通义听悟；演示用 Gamma 或 Canva。下面再说为什么。</p>
 
         <section class="tool-block">
           <h3>写材料：先看中文表达，再看长文能力</h3>
@@ -180,6 +199,7 @@
             <li><b>Kimi</b>：长文档阅读和资料整理是长项，适合先把报告、合同、会议材料读一遍再提炼。摘要里的数字和出处要回原文核对。</li>
             <li><b>通义千问</b>：中文问答、文档处理和表格理解比较均衡，适合已经在阿里云、钉钉生态里的团队。</li>
             <li><b>文心一言</b>：百度生态里的通用助手，中文问答和写作都能覆盖；如果团队已经在用百度智能云，衔接更顺。</li>
+            <li><b>文心一言</b>：百度生态里的通用助手，中文问答和写作都能覆盖；如果团队已经在用百度智能云，衔接更顺。</li>
             <li><b>Claude</b>：长文写作和文档分析细致，适合英文材料或需要反复打磨的稿件；国内访问和付费方式要先确认。</li>
             <li><b>ChatGPT</b>：通用写作、多模态和数据分析覆盖面广，适合图片、文件、代码混在一起的任务；网络和账号条件同样要先确认。</li>
           </ul>
@@ -188,63 +208,63 @@
 
         <section class="tool-block">
           <h3>表格与数据：先确认能不能算对</h3>
-          <p>表格任务的风险不在生成速度，而在计算和口径。选工具时，先看它能不能读表头、保留原始数据、把公式或步骤说清楚。</p>
+          <p>表格任务的风险不在生成速度，而在算得对不对、口径是否一致。选工具时，先看它能不能读表头、保住原始数据、把公式或步骤讲清楚。</p>
           <ul class="tool-list">
-            <li><b>WPS AI（表格）</b>：适合已经在 WPS 里做的表，写公式、生成图表、做简单分析比较顺手；复杂公式仍要回表验证。</li>
-            <li><b>Microsoft 365 Copilot（Excel）</b>：适合 Microsoft 365 环境，能在表格里做分析、写公式、生成图表；需要对应订阅和管理员配置。</li>
-            <li><b>ChatGPT 的数据分析功能</b>：适合临时上传 CSV，做清洗、统计和图表，并让它解释计算过程；上传前先脱敏。</li>
+            <li><b>WPS AI（表格）</b>：适合本来就在 WPS 里做的表，写公式、生成图表、做简单分析比较顺手；复杂公式仍要回表验证。</li>
+            <li><b>Microsoft 365 Copilot（Excel）</b>：适合 Microsoft 365 环境，能在表格里做分析、写公式、生成图表；需要相应的订阅和管理员配置。</li>
+            <li><b>ChatGPT 的数据分析功能</b>：适合临时上传 CSV，做清洗、统计和图表，还能让它解释计算过程；上传前先脱敏。</li>
             <li><b>通义千问</b>：适合中文表格和文档混在一起的任务，能做汇总、提取和简单分析；复杂计算建议让它给步骤，自己复核。</li>
           </ul>
-          <p class="tool-pick"><b>怎么选：</b>表格在 WPS 就先用 WPS AI，在 Microsoft 365 就试 Copilot；临时分析一份 CSV，可以用 ChatGPT 或通义千问；涉及财务、人事等敏感数据，优先选公司批准的企业版或本地工具。</p>
+          <p class="tool-pick"><b>怎么选：</b>表格在 WPS 里，就先用 WPS AI；在 Microsoft 365 里，就试 Copilot。临时分析一份 CSV，可以用 ChatGPT 或通义千问；涉及财务、人事这类敏感数据，优先选公司批准的企业版或本地工具。</p>
         </section>
 
         <section class="tool-block">
           <h3>会议纪要：转写准不准，比功能多不多更重要</h3>
-          <p>会议工具的核心是转写和说话人区分。专业词、口音、多人抢话，都会影响纪要质量。选的时候，拿一段真实录音试，比看功能列表有用。</p>
+          <p>会议工具的核心是转写准不准、说话人分得清不清。专业词、口音、多人抢话，都会影响纪要质量。选的时候拿一段真实录音试，比看功能列表有用。</p>
           <ul class="tool-list">
-            <li><b>飞书妙记</b>：适合飞书办公的团队，转写、纪要、待办在同一套协作流程里完成。</li>
-            <li><b>通义听悟</b>：适合中文会议、课程和访谈，转写后可以做摘要和重点提取；阿里云、钉钉生态里衔接更顺。</li>
-            <li><b>讯飞听见</b>：中文语音转写积累较深，适合录音质量一般、专业词较多的场景；转写后仍要人工校对。</li>
+            <li><b>飞书妙记</b>：适合用飞书的团队，转写、纪要、待办都在同一套协作流程里完成。</li>
+            <li><b>通义听悟</b>：适合中文会议、课程和访谈，转写后能做摘要、提重点；在阿里云或钉钉生态里，衔接更顺。</li>
+            <li><b>讯飞听见</b>：中文语音转写积累较深，适合录音质量一般、专业词又多的场景；转完仍要人工校对。</li>
             <li><b>腾讯会议 AI 小助手</b>：适合已经在腾讯会议开会的团队，纪要和待办直接在会议流程里生成。</li>
           </ul>
-          <p class="tool-pick"><b>怎么选：</b>先看团队在哪里开会。飞书用妙记，钉钉或阿里生态试通义听悟，腾讯会议用内置助手；如果录音本身质量差，优先解决录音，而不是换工具。</p>
+          <p class="tool-pick"><b>怎么选：</b>先看团队在哪儿开会：飞书用妙记，钉钉或阿里生态试通义听悟，腾讯会议用内置助手。录音本身质量差，先解决录音，换工具帮不上太多忙。</p>
         </section>
 
         <section class="tool-block">
           <h3>演示文稿：先定结构，再谈模板</h3>
-          <p>演示工具最容易做得“看起来很满，其实没重点”。比较实用的做法，是先用对话工具列提纲，再用演示工具套模板；或者直接用能生成结构的工具起稿，最后人工重排。</p>
+          <p>演示最容易做得“看起来很满，其实没重点”。比较实用的做法，是先用对话工具列提纲，再用演示工具套模板；也可以直接用能生成结构的工具起稿，最后人工重排。</p>
           <ul class="tool-list">
-            <li><b>Gamma</b>：从一句话或一份提纲生成演示初稿比较快，适合先看结构；正式对外前要重做排版和校对。</li>
-            <li><b>Canva AI</b>：模板和设计资源多，适合需要视觉风格的汇报、宣讲；中文排版和导出格式要实际检查。</li>
-            <li><b>WPS AI（演示）</b>：适合已有 WPS 模板和工作流的团队，能把大纲转成幻灯片，再在原文件里改。</li>
-            <li><b>Microsoft 365 Copilot（PowerPoint）</b>：适合 Microsoft 365 用户，从文档生成幻灯片或按提示改页面；需要订阅和权限。</li>
+            <li><b>Gamma</b>：从一句话或一份提纲生成初稿比较快，适合先看结构；正式对外前，排版和校对还得重做。</li>
+            <li><b>Canva AI</b>：模板和设计资源多，适合需要视觉风格的汇报、宣讲；中文排版和导出格式，要实际打开检查。</li>
+            <li><b>WPS AI（演示）</b>：适合已经有 WPS 模板和工作流的团队，能把大纲转成幻灯片，再在原文件里改。</li>
+            <li><b>Microsoft 365 Copilot（PowerPoint）</b>：适合 Microsoft 365 用户，从文档生成幻灯片，或按提示改页面；需要订阅和权限。</li>
           </ul>
-          <p class="tool-pick"><b>怎么选：</b>只要快速看结构，先用 Gamma；重视模板和视觉，试 Canva；公司本来就用 WPS 或 Microsoft 365，优先用内置功能，减少导出和字体错位。</p>
+          <p class="tool-pick"><b>怎么选：</b>只想快速看结构，先用 Gamma；重视模板和视觉，试 Canva；公司本来就用 WPS 或 Microsoft 365，优先用内置功能，少折腾导出和字体。</p>
         </section>
 
         <section class="tool-block">
           <h3>团队知识库：先看权限，再看能力</h3>
-          <p>团队资料涉及权限、留存和离职交接，不能只看“能不能问答”。如果公司已经有知识库或协作平台，优先用平台内置的 AI，减少数据搬来搬去。</p>
+          <p>团队资料牵扯权限、留存和离职交接，不能只看“能不能问答”。公司已经有知识库或协作平台的话，优先用平台内置的 AI，少把资料搬来搬去。</p>
           <ul class="tool-list">
-            <li><b>飞书智能伙伴</b>：适合飞书里的文档、消息和知识库，能在协作流程里做摘要、问答和搜索。</li>
-            <li><b>Notion AI</b>：适合已经在 Notion 里沉淀资料的团队，写文档、总结、翻译比较顺。</li>
-            <li><b>钉钉 AI 助理</b>：适合钉钉办公的组织，和审批、消息、文档的结合更直接。</li>
-            <li><b>Microsoft 365 Copilot</b>：适合 Microsoft 365 组织，能调用邮件、文档、会议等内容；管理员要配置权限和合规策略。</li>
+            <li><b>飞书智能伙伴</b>：适合飞书里的文档、消息和知识库，能在协作流程里做摘要、问答、搜索。</li>
+            <li><b>Notion AI</b>：适合已经在 Notion 里沉淀资料的团队，写文档、总结、翻译都比较顺。</li>
+            <li><b>钉钉 AI 助理</b>：适合用钉钉办公的组织，和审批、消息、文档结合得更直接。</li>
+            <li><b>Microsoft 365 Copilot</b>：适合 Microsoft 365 组织，能调用邮件、文档、会议等内容；管理员得先配好权限和合规策略。</li>
           </ul>
-          <p class="tool-pick"><b>怎么选：</b>不要为了“AI 能力”把资料搬到新平台。先看团队现在用飞书、钉钉、Notion 还是 Microsoft 365，再用对应的内置功能；跨平台汇总时，先确认哪些资料允许带出。</p>
+          <p class="tool-pick"><b>怎么选：</b>别为了“AI 能力”把资料搬到新平台。先看团队现在用飞书、钉钉、Notion 还是 Microsoft 365，再用对应的内置功能；跨平台汇总前，先确认哪些资料允许带出。</p>
         </section>
       </section>
 
       <section id="fit" class="content-section">
-        <p class="section-no">05</p>
+        <p class="section-no">07</p>
         <h2>按生态和预算做取舍</h2>
         <p>
-          具体产品列出来之后，选择反而可以简单一点：先看现有生态，再看愿意花多少钱，最后用真实任务验证。下面两张表，一张按平台给起点，一张按任务给候选。
+          具体产品列出来之后，选择反而简单了：先看现有生态，再看愿意花多少钱，最后用真实任务验证。下面两张表，一张按平台给起点，一张按任务给候选。
         </p>
 
         <h3>先看现有生态</h3>
         <div class="table-wrap">
-          <table class="compare-table" border="1" cellpadding="8">
+          <table class="compare-table">
             <caption>已经在用的平台，通常优先试对应的内置 AI</caption>
             <thead>
               <tr>
@@ -267,7 +287,7 @@
               <tr>
                 <th scope="row">飞书</th>
                 <td>飞书智能伙伴、飞书妙记</td>
-                <td>文档、消息、会议、知识库连在一起</td>
+                <td>文档、消息、会议、知识库互通</td>
               </tr>
               <tr>
                 <th scope="row">钉钉</th>
@@ -290,14 +310,14 @@
 
         <h3>再看预算</h3>
         <ul class="budget-list">
-          <li><b>零成本试用：</b>DeepSeek、豆包、Kimi、通义千问都有免费入口；WPS AI、飞书、钉钉、Microsoft 365 Copilot 通常需要订阅或企业开通。先用免费版跑真实任务，再判断值不值得付费。</li>
-          <li><b>个人付费：</b>如果每天都写材料，ChatGPT Plus、Claude Pro、Kimi 会员、WPS 的 AI 套餐这类订阅可以按使用频率考虑；不要一次买好几个，先用两周记录实际节省的时间。</li>
+          <li><b>零成本试用：</b>DeepSeek、豆包、Kimi、通义千问都有免费入口；WPS AI、飞书、钉钉、Microsoft 365 Copilot 通常要订阅或由企业开通。先用免费版跑几个真实任务，再判断值不值得付费。</li>
+          <li><b>个人付费：</b>如果每天都写材料，ChatGPT Plus、Claude Pro、Kimi 会员、WPS 的 AI 套餐这类订阅值不值得买，看使用频率；不要一次买好几个，先用两周记录实际节省的时间。</li>
           <li><b>团队采购：</b>Microsoft 365 Copilot、WPS 365、飞书或钉钉企业版通常按席位计费。除了单价，还要算管理员配置、培训、权限梳理和迁移成本。</li>
         </ul>
 
         <h3>一张按任务的选择表</h3>
         <div class="table-wrap">
-          <table class="compare-table" border="1" cellpadding="8">
+          <table class="compare-table">
             <caption>可以把这张表当作试用的起点</caption>
             <thead>
               <tr>
@@ -348,24 +368,24 @@
           </table>
         </div>
 
-        <p>这张表不是标准答案。它的用处，是让你在试用前先写出两三个候选，而不是在几十个产品里反复比较。真正决定用哪个的，还是你自己的任务和核对结果。</p>
+        <p>这张表不是标准答案。它最大的用处，是让你在试用前先圈出两三个候选，而不是在几十个产品里反复比较。最后选哪个，还得看你的任务和核对结果。</p>
       </section>
 
       <section id="trial" class="content-section">
-        <p class="section-no">06</p>
+        <p class="section-no">08</p>
         <h2>一套低成本的试用方法</h2>
         <p>
-          看演示和看评测，都不如拿自己的活试一遍。比较稳妥的做法，是选三到五个真实任务，在同一套要求下跑两三个候选工具，再记录差异。整个过程不需要很久。
+          看演示、看评测，都不如拿自己的活试一遍。比较稳妥的做法，是挑三到五个真实任务，用同一套要求跑两三个候选工具，再记录差异。整个过程不用很久。
         </p>
 
         <ol class="step-list">
           <li>
             <h3>准备样本</h3>
-            <p>从最近一周的工作里挑任务：一份周报、一张名单、一段会议录音、一份汇报提纲。涉及敏感信息的内容先脱敏，或者换成结构相似的模拟材料。</p>
+            <p>从最近一周的工作里挑几件活：一份周报、一张名单、一段会议录音、一份汇报提纲。涉及敏感信息的先脱敏，或者换成结构相似的模拟材料。</p>
           </li>
           <li>
             <h3>统一要求</h3>
-            <p>给每个工具相同的背景、限制和输出格式。不要因为偏爱某个产品，就额外补很多提示，否则比较结果会失真。</p>
+            <p>给每个工具相同的背景、限制和输出格式。别因为偏爱某个产品，就额外补一堆提示，否则比较结果会失真。</p>
           </li>
           <li>
             <h3>记录四项指标</h3>
@@ -382,7 +402,7 @@
         </ol>
 
         <div class="table-wrap">
-          <table class="compare-table compact" border="1" cellpadding="8">
+          <table class="compare-table compact">
             <caption>试用记录可以这样记</caption>
             <thead>
               <tr>
@@ -419,22 +439,22 @@
         <div class="mistake-list">
           <section class="mistake-item">
             <h3>把“能生成”当成“能交付”</h3>
-            <p>生成一段文字很快，但把它改成能发给客户的版本，往往还要花时间。选型时要比较“到交付”的总时间，而不是只看第一秒的输出。</p>
+            <p>生成一段文字很快，但把它改成能发给客户的版本，往往还要花时间。选型时要比的是“到交付”的总时间，而不是只看第一秒的输出。</p>
           </section>
           <section class="mistake-item">
             <h3>只看一次演示</h3>
-            <p>演示通常经过挑选。真实工作里会有错别字、格式混乱、附件打不开。多跑几个普通任务，比看一场漂亮演示更有用。</p>
+            <p>演示通常经过挑选。真实工作里会碰上错别字、格式混乱、附件打不开。多跑几个普通任务，比看一场漂亮演示有用。</p>
           </section>
           <section class="mistake-item">
             <h3>忽略长文档和附件限制</h3>
-            <p>一份几十页的报告、一个几百行的表格，可能超出工具的处理范围。上传限制、页数限制和格式支持，要提前试。</p>
+            <p>几十页的报告、几百行的表格，可能超出工具的处理范围。上传限制、页数限制、格式支持，都得提前试。</p>
           </section>
           <section class="mistake-item">
             <h3>忽略团队权限</h3>
             <p>个人用着顺手，不代表团队能管好。共享、留痕、成员离职后的资料归属，都需要管理员提前确认。</p>
           </section>
           <section class="mistake-item">
-            <h3>把免费额度当长期成本</h3>
+            <h3>把免费额度当成长期成本</h3>
             <p>免费额度适合验证，不适合作为稳定方案。算成本时，把团队席位、超额费用和更换工具的学习时间一起算进去。</p>
           </section>
         </div>
@@ -459,7 +479,7 @@
         <aside class="callout">
           <h3>一个够用的结论</h3>
           <p>
-            没有一款产品在所有办公任务上都最好。更现实的做法，是选一个主力工具覆盖大多数日常写作和整理，再准备一个备选，专门处理它不擅长的环节。比如主要写中文材料，DeepSeek 或豆包加 WPS AI 就够覆盖多数日常；公司已经在 Microsoft 365 或飞书里，优先用 Copilot、飞书智能伙伴，减少文件来回。每季度拿真实任务复盘一次，比频繁换工具更省时间。
+            没有哪款产品能把所有办公任务都做到最好。更现实的做法，是选一个主力工具覆盖大多数写作和整理，再备一个专门补短板的。比如主要写中文材料，DeepSeek 或豆包加 WPS AI 就够应付多数日常；公司已经在 Microsoft 365 或飞书里，优先用 Copilot、飞书智能伙伴，少让文件来回倒。每季度拿真实任务复盘一次，比频繁换工具省时间。
           </p>
         </aside>
       </section>
@@ -468,11 +488,23 @@
   </main>
 
   <footer class="page-foot">
-    <nav class="page-nav" aria-label="页间导航">
-      <a href="office.html">← 返回日常办公</a>
-      <a href="office-guide.html">下一篇：使用说明 →</a>
+    <nav class="foot-nav" aria-label="页间导航">
+      <a href="index.html">
+        <span class="foot-kicker">返回</span>
+        <span class="foot-title"><strong>日常办公</strong></span>
+      </a>
+      <a href="guide.html">
+        <span class="foot-kicker">下一篇 / NEXT</span>
+        <span class="foot-title"><strong>使用说明</strong><span class="foot-arrow" aria-hidden="true">→</span></span>
+      </a>
     </nav>
-    <p class="foot-note">本文按公开定位举例，不构成采购建议；产品能力、价格与数据条款以官方说明为准。</p>
+    <div class="foot-base">
+      <p class="foot-note">本文按公开定位举例，不构成采购建议；产品能力、价格与数据条款以官方说明为准。</p>
+      <div class="foot-end">
+        <span>© 2026 AIGC 科普</span>
+        <a class="to-top" href="#main">BACK TO TOP ↑</a>
+      </div>
+    </div>
   </footer>
 
 </div>
