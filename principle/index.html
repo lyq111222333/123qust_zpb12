@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="基本原理详解：AI 如何通过一次次预测生成文字、图像和视频，为什么看起来像理解，又为什么会一本正经地出错。">
+<meta name="theme-color" content="#07080a">
+<title>基本原理详解 · 它只是在猜下一步</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/subpage.css?v=10">
+<link rel="stylesheet" href="../css/principle.css?v=5">
+<script src="../js/boot.js"></script>
+<script defer src="../js/subpage.js?v=2"></script>
+</head>
+<body class="subpage subpage-principle principle-page">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress"><i></i></div>
+
+<header class="page-head" data-num="02">
+  <div class="head-top">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../index.html">首页</a><span>/</span>
+      <a href="../index.html#principle">基本原理</a><span>/</span>
+      <b>详解</b>
+    </nav>
+    <a class="head-back" href="../index.html#principle">← 返回</a>
+  </div>
+
+  <p class="eyebrow">
+    <span class="pulse" aria-hidden="true"></span>
+    <span class="eyebrow-strong">02</span>
+    <span>基本原理</span>
+    <span class="slash">/</span>
+    <span>HOW IT WORKS</span>
+  </p>
+
+  <h1>它没有在思考，<br><em>它在预测下一步</em></h1>
+
+  <p class="lede">上一页用一句话带过：它在猜下一步。这一页把这句话拆开——猜的是什么，为什么猜得像，又为什么会猜错。看完不需要记住术语，只要能判断一件事：什么时候可以信它，什么时候必须自己核。</p>
+
+  <p class="meta">阅读约 6 分钟 · 无需技术背景</p>
+</header>
+
+<main class="page-main" id="main">
+
+  <nav class="toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <p class="toc-meta">5 节 · 约 6 分钟</p>
+    <ol>
+      <li><a href="#predict">预测，到底在预测什么</a></li>
+      <li><a href="#understand">为什么看起来像“理解”</a></li>
+      <li><a href="#wrong">为什么会一本正经地错</a></li>
+      <li><a href="#use">这对使用意味着什么</a></li>
+      <li><a href="#summary">一分钟看懂</a></li>
+    </ol>
+    <div class="toc-progress"><i></i></div>
+  </nav>
+
+  <article class="content">
+
+    <section class="content-section" id="predict">
+      <p class="section-no">01</p>
+      <h2>预测，到底在预测什么</h2>
+
+      <p>它并不像人那样，先在脑子里想好一整段，再落笔。它每次只做一道很小的题：根据已经出现的内容，判断下一块最可能是什么，选一个接上去，再把新内容放回上下文，继续下一道。文字、图像、视频，都是同一套动作，只是“下一块”的形状不同。</p>
+
+      <h3>文字：一个词一个词地接</h3>
+
+      <p>文字会被切成一个个“词元”，可能是一个词，也可能是词的一部分。模型根据前面的内容，给每一个候选词元算一个概率，再从中选一个。选完，新的词元成为下文的一部分，继续算下一个。</p>
+
+      <figure class="demo">
+        <figcaption>一个简化过的下一词预测</figcaption>
+        <p>夏天的傍晚，天边___</p>
+        <ul>
+          <li>晚霞　约 58%</li>
+          <li>云层　约 21%</li>
+          <li>夜色　约 9%</li>
+          <li>归鸟　约 6%</li>
+        </ul>
+        <p>它不会永远选概率最高的那个。生成时通常会加入一点随机性，让表达不至于千篇一律；代价是同一个提示，两次结果可能不一样。</p>
+      </figure>
+
+      <h3>图像：从噪点里擦出形状</h3>
+
+      <p>图像不是先画轮廓再上色。常见做法是先得到一张几乎全是噪点的图，然后一步步判断：哪些噪点该去掉，这一块该往什么形状、颜色和质感上靠。每去一次噪，画面就清楚一点，几十步之后，形状才浮出来。</p>
+
+      <figure class="demo">
+        <figcaption>从噪点到成图的四个阶段</figcaption>
+        <ol>
+          <li>第 1 步：几乎全是噪点，只有模糊的明暗分布。</li>
+          <li>第 10 步：大块颜色和构图开始出现，细节还没有。</li>
+          <li>第 30 步：主体轮廓、光影和材质逐渐稳定。</li>
+          <li>第 50 步：细节收束，得到一张完整图像。</li>
+        </ol>
+        <p>每一步都不是“画完”，只是把当前画面往更合理的方向推一点。</p>
+      </figure>
+
+      <h3>视频：多猜一个“下一秒”</h3>
+
+      <p>视频在图像的基础上多了一个时间维度。它不只要判断这一帧像什么，还要判断下一帧怎么动：云往哪边飘，人往哪边走，镜头是推近还是摇开。帧与帧之间还要保持人物、光线和场景的一致，所以比单张图更容易出现闪烁、变形和动作不连贯。</p>
+
+      <aside class="callout">
+        <p><strong>小结：</strong>文字预测下一个词元，图像预测下一步去噪的方向，视频还要多预测一段时间里的变化。路径不同，动作相同——把一次小预测重复很多次。</p>
+      </aside>
+    </section>
+
+    <section class="content-section" id="understand">
+      <p class="section-no">02</p>
+      <h2>为什么看起来像“理解”</h2>
+
+      <p>因为它读到的不是孤立的词，而是一整段上下文。前面的句子、你给的例子、甚至你说话的口气，都会影响它对下一步的判断。它见过大量人类写法，所以能顺着格式、语气和常见逻辑往下接，接得像那么回事。</p>
+
+      <p>可以把“注意力”理解成一种分配：处理当前这一步时，它会回头看前文里哪些部分更相关，给这些部分更多权重。于是长文里前后能对上，问答里能接住上一句，代码里能延续前面的变量名。这不是人在集中注意力，而是一种计算上的取舍。</p>
+
+      <table>
+        <caption>它看起来像什么，和实际在做什么</caption>
+        <thead>
+          <tr>
+            <th>看起来像</th>
+            <th>实际更像</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>懂你的意思</td>
+            <td>在补全最可能的意图，遇到歧义时会顺着常见理解走</td>
+          </tr>
+          <tr>
+            <td>记住了事实</td>
+            <td>在上下文和训练材料里保持连贯，不保证每条都能追溯来源</td>
+          </tr>
+          <tr>
+            <td>会推理</td>
+            <td>在复现见过的推理路径；步骤一长，跳步和自相矛盾就会出现</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>规模变大之后，这种“像”会更明显：它知道周报通常分三段，知道海报一般要有标题和二维码，知道一段代码里常见的函数名怎么拼。但它学到的是语言和内容之间的统计关系，不是人类意义上的理解，也不保证因果。</p>
+
+      <figure class="demo">
+        <figcaption>同一个提示，两次生成</figcaption>
+        <p>提示：写一句夏天傍晚的文案，20 字以内。</p>
+        <blockquote>
+          <p>晚霞把天空烧成橘色，风里还有白天的余温。</p>
+        </blockquote>
+        <blockquote>
+          <p>夏天的傍晚，天边只剩一层淡淡的蓝。</p>
+        </blockquote>
+        <p>两次都合理，也都不是唯一答案。它给的是一段可能成立的内容，不是一次确定的查询。</p>
+      </figure>
+
+      <aside class="callout">
+        <p><strong>关键区别：</strong>相关性不等于因果性。它很擅长“接下来最可能是什么”，不等于它知道“这件事为什么发生”。</p>
+      </aside>
+    </section>
+
+    <section class="content-section" id="wrong">
+      <p class="section-no">03</p>
+      <h2>为什么会一本正经地错</h2>
+
+      <p>错误通常不是随机乱码，而是“合理地补”。概率最高的下一块，在语言上通顺，在事实上却可能没有依据。它不会因为没有把握就自动停下，除非你要求它标出不确定的地方。</p>
+
+      <table>
+        <caption>四类常见错误</caption>
+        <thead>
+          <tr>
+            <th>类型</th>
+            <th>常见表现</th>
+            <th>怎么防</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>事实型</td>
+            <td>人名、日期、数字、引用看起来完整，实际不存在或对不上</td>
+            <td>要求给出处，逐条回原文核</td>
+          </tr>
+          <tr>
+            <td>时效型</td>
+            <td>把旧版本、旧价格、旧政策说成最新</td>
+            <td>查官方页面，确认更新时间和适用范围</td>
+          </tr>
+          <tr>
+            <td>逻辑型</td>
+            <td>步骤看似完整，中间少了一步，结论却下得很肯定</td>
+            <td>让它逐步解释，自己复算或复跑一遍</td>
+          </tr>
+          <tr>
+            <td>口径型</td>
+            <td>把“可能”“大约”写成“确定”，把个别案例说成普遍规律</td>
+            <td>回看原始材料，保留限定词，不替它加戏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>还有一个容易被忽略的来源：采样。生成时如果随机性调得高，输出更多样，也更容易偏离；调得低，结果更稳定，但也可能死板。稳定不等于正确，多样也不等于更有创造力。</p>
+
+      <figure class="demo">
+        <figcaption>一段更稳的核对型提示</figcaption>
+        <blockquote>
+          <p>请只使用我下面提供的材料，不要补充材料之外的事实。每条结论后面标出来源段落；没有依据的地方写“待核”。数字、日期和人名单独列一份清单，方便我逐条核对。</p>
+        </blockquote>
+        <p>这句话不会让结果自动变对，但会减少它把不确定的内容写得像确定的一样。</p>
+      </figure>
+    </section>
+
+    <section class="content-section" id="use">
+      <p class="section-no">04</p>
+      <h2>这对使用意味着什么</h2>
+
+      <p>把它当成一个动作很快、但需要交代清楚的同事，而不是一个什么都知道的搜索引擎。你给的信息越完整，它猜中的概率越高；你给的边界越清楚，它跑偏的空间越小；你有没有核对，决定最后能不能交出去。</p>
+
+      <ol>
+        <li>
+          <p><strong>给材料。</strong>背景、读者、目的、已有的数据和限制，能给就给。不要只丢一句“帮我写一下”，然后怪它写得空。</p>
+        </li>
+        <li>
+          <p><strong>给约束。</strong>结构、长度、语气、必须出现什么、绝对不能出现什么。约束不是束缚，是让它知道该往哪儿猜。</p>
+        </li>
+        <li>
+          <p><strong>要依据。</strong>涉及数字、日期、引用、结论时，要求它标出来源、计算过程或假设。能查的让它查，能算的让它给步骤。</p>
+        </li>
+        <li>
+          <p><strong>做核对。</strong>数字、日期、人名、引用逐条回原文；代码要跑，表格要验算，敏感信息先脱敏。最后签字或发送的人，仍然是你。</p>
+        </li>
+      </ol>
+
+      <p>还有一条很实用的判断：如果这件事的答案必须准确、必须可追溯，或者出错代价很高，就不要把“确认”这一步交给它。它可以帮你起草、整理、提供候选，但最后的确认要留在人这里。</p>
+
+      <aside class="callout">
+        <p><strong>一句话：</strong>能查的让它查，能算的让它给过程，不能确认的让它标出来；不要把“生成得像”当成“事实对”。</p>
+      </aside>
+    </section>
+
+    <section class="content-section" id="summary">
+      <p class="section-no">05</p>
+      <h2>一分钟看懂</h2>
+
+      <table>
+        <caption>三种内容，同一个动作</caption>
+        <thead>
+          <tr>
+            <th>内容</th>
+            <th>它预测的“下一步”</th>
+            <th>判断像不像的关键</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>文字</td>
+            <td>下一个词元</td>
+            <td>上下文是否连贯，事实是否有依据</td>
+          </tr>
+          <tr>
+            <td>图像</td>
+            <td>下一步该去掉哪些噪点、往什么方向成形</td>
+            <td>结构、文字、手部、光影和授权</td>
+          </tr>
+          <tr>
+            <td>视频</td>
+            <td>下一帧或下一小段怎么变</td>
+            <td>动作、光线、人物一致性和节奏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>看懂原理，不是为了自己造模型，而是知道它强在哪里、弱在哪里：强在补全，弱在核实；强在给候选，弱在替你做判断。把核实留在自己手里，它才是一个好用的工具。</p>
+
+      <aside class="callout">
+        <p><strong>最后一句：</strong>它不是在理解世界，它是在根据见过的东西，猜一个最可能接得上的下一步。猜到什么，取决于你给了什么，也取决于你最后核了什么。</p>
+      </aside>
+
+      <p><a class="tech-link" href="technical.html">了解更多技术细节 <span aria-hidden="true">→</span></a></p>
+    </section>
+
+  </article>
+
+</main>
+
+<footer class="page-foot">
+  <a class="foot-return" href="../index.html#principle">← 返回基本原理</a>
+  <div class="foot-base">
+    <p class="foot-note">本文为原理说明，案例为教学示意，不构成专业建议。</p>
+    <div class="foot-end">
+      <span>© 2026 AIGC 科普</span>
+      <a class="to-top" href="#main">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

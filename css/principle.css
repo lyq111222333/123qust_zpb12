@@ -1,0 +1,309 @@
+/* ============================================================
+   基本原理详解 / 技术细节
+   在 subpage.css 的基础上补充演示块、代码块与长文排版
+   ============================================================ */
+
+.principle-page .page-main,
+.tech-page .page-main{
+  padding-top: clamp(54px, 7vw, 92px);
+}
+
+.principle-page .content,
+.tech-page .content{
+  max-width: 920px;
+}
+
+/* ---------- hero alignment ---------- */
+.principle-page .page-head .eyebrow,
+.principle-page .page-head h1,
+.principle-page .page-head .lede,
+.principle-page .page-head .meta{
+  max-width: 1040px;
+  margin-left: max(0px, calc((100vw - var(--max)) / 2));
+  margin-right: 0;
+}
+
+.principle-page .page-head .meta{
+  margin-top: clamp(24px, 3.4vw, 34px);
+}
+
+/* ---------- 演示卡片 ---------- */
+.principle-page .demo{
+  margin: 26px 0 0;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 120% at 100% 0%, var(--accent-soft), transparent 58%),
+    var(--bg-soft);
+}
+
+.principle-page .demo figcaption{
+  margin-bottom: 12px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em;
+  color: var(--accent);
+}
+
+.principle-page .demo > p{
+  margin: 0 0 10px;
+  font-size: 14.5px; line-height: 1.9; color: #b8bbb5;
+}
+
+.principle-page .demo > p:last-child{ margin-bottom: 0; }
+
+.principle-page .candidates{
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 12px 0 14px; padding: 0; list-style: none;
+}
+
+.principle-page .demo ul{
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 12px 0 14px; padding: 0; list-style: none;
+}
+
+.principle-page .demo ul li{
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.principle-page .demo ul li:first-child{
+  border-color: rgba(216,255,79,.5);
+  color: var(--lime);
+}
+
+.principle-page .demo ol{
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px; margin: 14px 0 16px; padding: 0; list-style: none;
+  counter-reset: step;
+}
+
+.principle-page .demo ol li{
+  counter-increment: step;
+  padding: 14px 12px 16px;
+  border: 1px solid var(--line);
+  background: rgba(242,240,231,.015);
+  font-size: 12px; line-height: 1.8; color: var(--muted);
+}
+
+.principle-page .demo ol li::before{
+  content: counter(step, decimal-leading-zero);
+  display: block; margin-bottom: 10px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .12em;
+  color: var(--accent);
+}
+
+.principle-page .demo blockquote{
+  margin: 10px 0;
+  padding: 14px 16px;
+  border-left: 1px solid var(--accent);
+  background: rgba(242,240,231,.022);
+  font-family: var(--serif); font-size: 16px; line-height: 1.8;
+  color: var(--ink);
+}
+
+.principle-page .demo blockquote p{ margin: 0; }
+
+.principle-page .callout{ margin-top: 26px; }
+
+.principle-page .tech-link{
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 30px; padding: 13px 18px;
+  border: 1px solid rgba(216,255,79,.42);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  color: var(--lime);
+  transition: background .2s, color .2s;
+}
+
+.principle-page .tech-link:hover{
+  background: var(--lime); color: #08090b;
+}
+
+.principle-page .page-main{
+  padding-bottom: clamp(34px, 4vw, 52px);
+}
+
+.principle-page .page-foot{
+  padding-top: clamp(30px, 3.5vw, 44px);
+}
+
+.principle-page .foot-return{
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  width: 100%;
+  min-height: 76px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  color: var(--muted);
+  transition: border-color .2s, color .2s, background .2s;
+}
+
+.principle-page .foot-return:hover{
+  border-color: var(--lime); color: var(--lime);
+  background: var(--accent-soft);
+}
+
+/* ---------- 表格（原理页与技术页共用） ---------- */
+:is(.principle-page, .tech-page) .content table{
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  font-size: 13px; line-height: 1.75;
+}
+
+:is(.principle-page, .tech-page) .content caption{
+  padding: 10px 12px;
+  border: 1px solid var(--line); border-bottom: 0;
+  text-align: left;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .12em;
+  color: var(--accent);
+}
+
+:is(.principle-page, .tech-page) .content thead th{
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(242,240,231,.22);
+  background: rgba(242,240,231,.035);
+  text-align: left;
+  font-family: var(--mono); font-size: 9px; font-weight: 400;
+  letter-spacing: .1em; color: var(--dim);
+}
+
+:is(.principle-page, .tech-page) .content tbody th,
+:is(.principle-page, .tech-page) .content tbody td{
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left; vertical-align: top;
+}
+
+:is(.principle-page, .tech-page) .content tbody th{
+  color: var(--ink); font-weight: 500;
+}
+
+:is(.principle-page, .tech-page) .content tbody td{ color: var(--muted); }
+
+:is(.principle-page, .tech-page) .content tbody tr:last-child th,
+:is(.principle-page, .tech-page) .content tbody tr:last-child td{ border-bottom: 0; }
+
+:is(.principle-page, .tech-page) .content tbody tr:hover{ background: var(--accent-soft); }
+
+/* ---------- 技术长文 ---------- */
+.tech-page .content p{
+  font-size: 15.5px; line-height: 1.95;
+}
+
+.tech-page .content h3{
+  margin-top: 34px;
+}
+
+.tech-page .content table{
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  font-size: 13px; line-height: 1.75;
+}
+
+.tech-page .content caption{
+  padding: 10px 12px;
+  border: 1px solid var(--line); border-bottom: 0;
+  text-align: left;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .12em;
+  color: var(--accent);
+}
+
+.tech-page .content thead th{
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(242,240,231,.22);
+  background: rgba(242,240,231,.035);
+  text-align: left;
+  font-family: var(--mono); font-size: 9px; font-weight: 400;
+  letter-spacing: .1em; color: var(--dim);
+}
+
+.tech-page .content tbody th,
+.tech-page .content tbody td{
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left; vertical-align: top;
+}
+
+.tech-page .content tbody th{
+  color: var(--ink); font-weight: 500;
+}
+
+.tech-page .content tbody td{ color: var(--muted); }
+
+.tech-page .content tbody tr:last-child th,
+.tech-page .content tbody tr:last-child td{ border-bottom: 0; }
+
+.tech-page .content tbody tr:hover{ background: var(--accent-soft); }
+
+.tech-page .content pre{
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: #06070a;
+  overflow-x: auto;
+  font-family: var(--mono); font-size: 11.5px; line-height: 1.85;
+  color: #c7cbc4;
+}
+
+.tech-page .content pre code{
+  font-family: inherit;
+  white-space: pre;
+}
+
+.tech-page .content p code,
+.tech-page .content li code{
+  padding: 2px 5px;
+  border: 1px solid rgba(242,240,231,.12);
+  background: rgba(242,240,231,.04);
+  font-family: var(--mono); font-size: .88em;
+  color: var(--lime);
+}
+
+.tech-page .content ul,
+.tech-page .content ol{
+  margin: 16px 0;
+  padding-left: 22px;
+}
+
+.tech-page .content li{
+  margin: 7px 0;
+  font-size: 14.5px; line-height: 1.9;
+}
+
+.tech-page .content .callout{
+  margin: 28px 0;
+}
+
+.tech-page .foot-nav{
+  max-width: none;
+}
+
+.tech-page .toc{
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1180px){
+  .principle-page .demo ol{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 1080px){
+  .principle-page .page-main,
+  .tech-page .page-main{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px){
+  .principle-page .demo{ padding: 18px; }
+  .principle-page .demo ol{ grid-template-columns: 1fr; }
+  .principle-page .tech-link{ width: 100%; justify-content: center; }
+  .tech-page .content p{ font-size: 15px; }
+  .tech-page .content table{ font-size: 12px; }
+  .tech-page .content pre{ font-size: 10.5px; }
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="从 token 到 agent：生成式 AI 的技术栈，覆盖分词、Transformer、预训练、对齐、推理、多模态、RAG、Agent、评测、架构变体、推理前沿、工程治理与成本。">
+<meta name="theme-color" content="#f1eee5">
+<title>技术细节 · 从 token 到 agent</title>
+<link rel="stylesheet" href="../css/technical.css?v=3">
+</head>
+<body class="paper">
+<a class="skip-link" href="#main">跳至主要内容</a>
+
+<header class="paper-top">
+  <nav class="paper-crumb" aria-label="面包屑">
+    <a href="../index.html">首页</a><span>/</span>
+    <a href="../index.html#principle">基本原理</a><span>/</span>
+    <a href="index.html">详解</a><span>/</span>
+    <b>技术细节</b>
+  </nav>
+  <a class="paper-back" href="index.html">← 返回</a>
+</header>
+
+<header class="paper-hero">
+  <p class="paper-kicker">
+    <span class="no">02</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span>基本原理 / Technical Note</span>
+  </p>
+
+  <h1>从 token 到 agent：<em>生成式 AI 的技术栈</em></h1>
+
+  <p class="paper-standfirst">这是一份面向开发者与科研读者的技术札记。它不试图覆盖所有模型家族，而是沿着一条主流路线，把“输入如何变成 token、token 如何变成表示、表示如何被训练和对齐、模型如何被部署、又如何与检索和工具结合”讲清楚。文中公式用于说明机制，工程实现会因框架和硬件而异。</p>
+
+  <div class="paper-facts" aria-label="阅读信息">
+    <div class="paper-fact"><b>13 节</b>SECTIONS / 从分词到成本</div>
+    <div class="paper-fact"><b>约 25 分钟</b>READING TIME / 技术长文</div>
+    <div class="paper-fact"><b>开发者 · 科研</b>AUDIENCE / 需要基础机器学习知识</div>
+  </div>
+
+  <nav class="paper-contents" aria-label="本页目录">
+    <div class="contents-head"><b>CONTENTS / 本页目录</b><span>13 SECTIONS · 25 MIN</span></div>
+    <ol>
+        <li><a href="#representation"><span class="c-no">01</span><span class="c-title">表示、分词与上下文</span></a></li>
+        <li><a href="#transformer"><span class="c-no">02</span><span class="c-title">Transformer 与注意力</span></a></li>
+        <li><a href="#pretraining"><span class="c-no">03</span><span class="c-title">预训练、数据与扩展</span></a></li>
+        <li><a href="#alignment"><span class="c-no">04</span><span class="c-title">对齐：SFT、RLHF 与 DPO</span></a></li>
+        <li><a href="#inference"><span class="c-no">05</span><span class="c-title">推理、采样与部署优化</span></a></li>
+        <li><a href="#multimodal"><span class="c-no">06</span><span class="c-title">多模态与扩散生成</span></a></li>
+        <li><a href="#retrieval"><span class="c-no">07</span><span class="c-title">检索、工具与 Agent</span></a></li>
+        <li><a href="#evaluation"><span class="c-no">08</span><span class="c-title">评测、安全与系统实践</span></a></li>
+        <li><a href="#architecture"><span class="c-no">09</span><span class="c-title">架构变体与训练细节</span></a></li>
+        <li><a href="#frontier"><span class="c-no">10</span><span class="c-title">推理前沿与测试时计算</span></a></li>
+        <li><a href="#generative"><span class="c-no">11</span><span class="c-title">多模态与生成模型补充</span></a></li>
+        <li><a href="#governance"><span class="c-no">12</span><span class="c-title">工程治理与失败模式</span></a></li>
+        <li><a href="#math"><span class="c-no">13</span><span class="c-title">数学与成本附录</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="paper-main" id="main">
+  <article class="paper-article">
+
+    <section class="content-section" id="representation">
+      <p class="section-no">01</p>
+      <h2>表示、分词与上下文</h2>
+
+      <p>自回归语言模型的输入不是“字符串”，而是一串离散 token。Tokenizer 负责把 Unicode 文本映射为词表索引，模型只看到索引和由索引查表得到的向量。这个看似预处理的一步，会直接影响多语言能力、数字与代码表现、上下文长度和推理成本。</p>
+
+      <h3>1.1 子词分词</h3>
+
+      <p>主流方案是子词级分词：Byte-Pair Encoding（BPE）、WordPiece 和 Unigram Language Model。BPE 从字符或字节开始，反复合并高频相邻片段；WordPiece 以似然增益选择合并；Unigram 则从大词表逐步裁剪。字节级 BPE 用 256 个字节作为初始符号，理论上可以表示任意 UTF-8 文本，不需要 UNK。</p>
+
+      <pre><code># BPE 的训练思路（简化）
+vocab = all_bytes()
+while len(vocab) &lt; target_size:
+    pair = most_frequent_adjacent_pair(corpus, vocab)
+    vocab.append(merge(pair))
+    corpus = replace(corpus, pair, new_symbol(pair))</code></pre>
+
+      <p>词表大小通常在 3 万到 25 万之间。词表越大，同样文本的 token 数通常越少，但 embedding 和输出 softmax 的参数、显存与训练成本也越高；词表越小，序列越长，注意力成本上升。中文、代码、数学符号和罕见语言在同一词表里会互相竞争容量，这是多语言模型需要专门配比数据的原因之一。</p>
+
+      <p>token 边界还会影响表面能力。模型看到的不是“1234”，而是若干 token 片段；数字被切碎后，逐位运算和格式一致性会更难。代码中的缩进、标识符命名和常见关键字如果被切成稳定片段，生成会更顺；反之，罕见标识符会被拆成很多小片段，成本和出错率都会上升。</p>
+
+      <h3>1.2 嵌入与位置</h3>
+
+      <p>每个 token 通过 embedding 矩阵映射为 <code>d_model</code> 维向量。输出层通常与 embedding 共享权重（tied embeddings），以减少参数。Transformer 本身对顺序不敏感，必须注入位置信息：可学习位置嵌入、正弦位置编码、相对位置偏置（如 ALiBi）或旋转位置编码（RoPE）。</p>
+
+      <p>RoPE 的做法是把 query 和 key 的维度成对旋转，旋转角度与位置相关，使注意力分数隐含相对位置。它不增加可学习参数，外推和长度扩展相对方便，因此成为许多开源模型的选择。但“支持 128K 上下文”不等于“在 128K 上同等有效”；长上下文仍会遇到注意力稀释、位置外推和训练分布不匹配的问题。</p>
+
+      <h3>1.3 上下文窗口</h3>
+
+      <p>上下文窗口是模型一次前向能看到的 token 上限。它由位置编码、训练长度、注意力实现和显存共同决定。扩大窗口的常见手段包括位置插值、RoPE 频率调整、滑动窗口注意力、稀疏注意力和检索式记忆；这些方法各有代价，通常需要在长文任务上继续训练或做针对性评测。</p>
+
+      <p>工程上还要区分“能放进去”和“能用好”。把 100 页文档直接塞进上下文，可能不如先做段落检索、摘要或结构化抽取；后者既降低 token 成本，也减少无关内容对注意力的干扰。</p>
+    </section>
+
+    <section class="content-section" id="transformer">
+      <p class="section-no">02</p>
+      <h2>Transformer 与注意力</h2>
+
+      <p>当前主流生成式语言模型是 decoder-only Transformer。它由嵌入层、若干层堆叠的因果自注意力与前馈网络组成，最后接一个映射到词表的输出层。训练目标是给定前文预测下一个 token，因此同一个结构可以用于续写、问答、代码和工具调用。</p>
+
+      <h3>2.1 缩放点积注意力</h3>
+
+      <p>每个 token 的隐藏状态被线性投影为 query、key、value。注意力用 query 与所有可见 key 的点积计算相关性，经缩放和 softmax 得到权重，再对 value 加权求和：</p>
+
+      <pre><code>Attention(Q, K, V) = softmax(QKᵀ / sqrt(d_k) + M) V</code></pre>
+
+      <p><code>M</code> 是掩码：decoder 中通常为上三角的负无穷，阻止当前位置看到未来 token。多头注意力把表示拆成多个子空间，分别学习不同的依赖模式，再拼接并投影。多头并不自动等于“多种解释”，但它确实增加了表示的子空间容量。</p>
+
+      <p>标准多头注意力的 key/value 缓存会随层数、头数、头维和上下文线性增长。Multi-Query Attention（MQA）让所有 query 头共享一组 K/V，Grouped-Query Attention（GQA）让若干 query 头共享一组 K/V，以降低推理显存和解码带宽。许多现代模型采用 GQA，而不是完整的多头 KV。</p>
+
+      <h3>2.2 残差、归一化与前馈网络</h3>
+
+      <p>每个子层外面有残差连接，使深网络更容易优化。归一化通常放在子层之前（pre-norm），使用 LayerNorm 或 RMSNorm；pre-norm 在深层 Transformer 中更稳定。前馈网络一般是两层线性变换加非线性，隐藏维度通常是 <code>d_model</code> 的 4 倍左右；SwiGLU 等门控结构会用三个投影矩阵，在相近参数量下改善效果。</p>
+
+      <pre><code>x = x + Attention(Norm(x))
+x = x + FFN(Norm(x))</code></pre>
+
+      <p>位置编码、注意力变体、归一化位置和激活函数的不同组合，构成了不同模型家族的“架构配方”。这些改动往往不是孤立生效的，比较时要在相同数据、相同 token 预算和相同评测下进行。</p>
+
+      <h3>2.3 计算与显存</h3>
+
+      <p>训练时，注意力的时间和显存随序列长度呈二次增长；前馈网络和参数则随模型宽度增长。推理分为两个阶段：prefill 一次处理整段提示，计算密集、可并行；decode 逐 token 生成，受显存带宽限制，KV cache 是主要开销之一。</p>
+
+      <p>FlashAttention 通过分块和在线 softmax 减少高带宽内存读写，不改变数学结果；PagedAttention 把 KV cache 分页管理，降低长对话和批量服务中的碎片。它们优化的是内存层次和调度，不是模型能力本身。</p>
+    </section>
+
+    <section class="content-section" id="pretraining">
+      <p class="section-no">03</p>
+      <h2>预训练、数据与扩展</h2>
+
+      <p>预训练的目标是最大化训练语料上的下一个 token 似然。对长度为 <code>T</code> 的序列，损失可以写成：</p>
+
+      <pre><code>L = - (1/T) * sum_t log p_theta(x_t | x_&lt;t)</code></pre>
+
+      <p>这个目标极其简单，却要求模型同时学习词法、句法、事实关联、代码结构、推理模板和长程依赖。能力不是被显式写进规则的，而是在压缩下一个 token 的预测任务中涌现出来的。也正因如此，模型学到的边界和偏差，与训练数据的分布密切相关。</p>
+
+      <h3>3.1 数据配比与清洗</h3>
+
+      <p>预训练数据通常包括网页、书籍、论文、代码、百科、问答和合成数据。工程重点不是“越多越好”，而是去重、质量过滤、语言识别、毒性过滤、隐私清洗和配比控制。重复数据会放大记忆和基准污染；低质页面会拉低事实性；代码和数学数据不足，会直接影响结构化推理表现。</p>
+
+      <p>数据配比是经验性的多目标优化：通用语言能力、代码、数学、多语言、长上下文和安全数据之间会互相挤占。训练中期调整配比、退火阶段加入高质量数据，是常见做法。合成数据可以补充稀缺能力，但会引入模型自身的偏差和“近亲繁殖”问题，需要过滤与人工抽检。</p>
+
+      <h3>3.2 扩展规律</h3>
+
+      <p>Scaling law 是经验规律：在固定数据分布和架构下，测试损失随参数量、数据量和计算量呈幂律下降。Chinchilla 的分析指出，在给定计算预算下，参数与训练 token 应大致按比例扩展，常见粗略比例是每个参数约 20 个 token；但这是训练计算最优，不是推理成本最优。实际产品常常“过度训练”较小模型，用更多 token 换取更低的服务成本。</p>
+
+      <p>扩展规律不能外推到所有能力。某些任务在规模变大后明显改善，某些任务长期停滞；基准分数也可能受提示格式、数据污染和评测口径影响。把“参数量更大”直接等同于“更可靠”，在工程上是不成立的。</p>
+
+      <h3>3.3 分布式训练</h3>
+
+      <p>大模型训练通常组合数据并行、张量并行、流水线并行和序列并行。数据并行复制模型、切分 batch；张量并行切分矩阵乘；流水线并行按层切分；ZeRO/FSDP 则把优化器状态、梯度和参数分片，降低单卡显存。混合精度（BF16/FP16）、梯度累积、激活重计算和通信重叠是常用手段。</p>
+
+      <p>训练稳定性取决于学习率、warmup、梯度裁剪、初始化、归一化和数据顺序。大规模训练中的 loss spike 往往需要回滚 checkpoint、跳过异常 batch 或调整优化器状态。可复现性来自数据顺序、随机种子、并行配置和框架版本的共同控制。</p>
+    </section>
+
+    <section class="content-section" id="alignment">
+      <p class="section-no">04</p>
+      <h2>对齐：SFT、RLHF 与 DPO</h2>
+
+      <p>预训练模型只是“会续写”，不等于“会按指令帮忙”。对齐阶段把基础模型变成可用的助手，通常包括监督微调、偏好优化和安全训练。它改变的是行为分布，不是从头注入知识。</p>
+
+      <h3>4.1 监督微调</h3>
+
+      <p>SFT 用人工或合成的高质量指令-回答对继续训练，损失通常只计算回答部分。数据质量比数量更重要：格式统一、任务多样、回答可执行、拒绝边界清晰。SFT 容易让模型学会“像助手一样说话”，但不能稳定解决事实性和偏好问题。</p>
+
+      <h3>4.2 RLHF 与奖励模型</h3>
+
+      <p>RLHF 先训练奖励模型，学习人类对回答的偏好排序；再用强化学习优化策略模型，使高奖励回答更可能。PPO 是常见算法，目标包含奖励、KL 惩罚和裁剪项：</p>
+
+      <pre><code>ratio = pi_theta(a|s) / pi_old(a|s)
+L = - min(ratio * A, clip(ratio, 1-eps, 1+eps) * A) + beta * KL(pi_theta || pi_ref)</code></pre>
+
+      <p>奖励模型是近似，策略会寻找它的漏洞（reward hacking）。KL 惩罚限制策略偏离参考模型太远，但也会抑制探索。RLHF 的训练不稳定、成本高，且偏好数据带有标注者偏差。</p>
+
+      <h3>4.3 DPO 与其他偏好优化</h3>
+
+      <p>Direct Preference Optimization（DPO）把偏好学习转化为分类式损失，不需要显式奖励模型和在线 RL。给定偏好对 <code>(x, y_w, y_l)</code>，它提高优选回答相对劣选回答的隐式奖励：</p>
+
+      <pre><code>L_DPO = - log sigmoid(
+  beta * (log pi(y_w|x) - log pi_ref(y_w|x))
+  - beta * (log pi(y_l|x) - log pi_ref(y_l|x))
+)</code></pre>
+
+      <p>DPO 更简单、更稳定，但对偏好数据分布和 beta 敏感；它也不是“免费午餐”，在分布外行为、长回答和多样偏好上仍需评测。其他路线包括 IPO、KTO、ORPO、RLAIF 和拒绝采样微调，实际系统常组合使用。</p>
+
+      <h3>4.4 安全与拒答</h3>
+
+      <p>安全训练要覆盖有害内容、隐私、欺诈、网络攻击、自伤和未成年人保护等场景。常见做法是安全 SFT、偏好数据、规则过滤、红队测试和推理时分类器。过度拒答会损害可用性，拒答不足会放大风险；两者需要在明确的产品政策和评测集上权衡。</p>
+    </section>
+
+    <section class="content-section" id="inference">
+      <p class="section-no">05</p>
+      <h2>推理、采样与部署优化</h2>
+
+      <p>训练决定模型能力上限，推理决定产品体验和成本。同样的模型，采样参数、批处理、缓存和量化策略不同，延迟、吞吐和输出质量会明显不同。</p>
+
+      <h3>5.1 采样</h3>
+
+      <p>模型输出的是词表上的 logits。除以温度 <code>T</code> 后做 softmax，<code>T &lt; 1</code> 更集中，<code>T &gt; 1</code> 更平坦。Top-k 只保留概率最高的 k 个候选，top-p（nucleus）保留累计概率达到 p 的最小集合。贪心解码稳定但容易重复；beam search 追求序列概率，却不一定符合人类偏好。</p>
+
+      <pre><code>p_i = exp(z_i / T) / sum_j exp(z_j / T)
+# top-p: 取累计概率达到 p 的最小集合，再归一化采样</code></pre>
+
+      <p>重复惩罚、存在惩罚、频率惩罚和 no-repeat n-gram 会影响长文本的多样性，也可能破坏必要的重复结构（如代码、表格和诗歌）。采样参数没有通用最优值，应按任务和评测集调。</p>
+
+      <h3>5.2 KV cache 与服务调度</h3>
+
+      <p>自回归解码时，已生成 token 的 key/value 可以缓存，避免每步重算。KV cache 大小近似为：</p>
+
+      <pre><code>bytes per token ≈ 2 * layers * kv_heads * head_dim * bytes_per_element</code></pre>
+
+      <p>它随上下文和并发数线性增长，长对话服务很容易被 KV cache 占满。PagedAttention 把缓存切成固定大小的块，按需分配；连续批处理把不同请求拼进同一批次；前缀缓存复用相同系统提示的 prefill。吞吐提升往往来自调度和内存管理，而不是模型本身。</p>
+
+      <h3>5.3 量化、蒸馏与 MoE</h3>
+
+      <p>量化用低精度表示权重或激活：INT8、FP8、4-bit 权重（GPTQ、AWQ 等）。weight-only 量化主要降显存和带宽，W8A8 还能提升算力利用，但对激活异常值更敏感。KV cache 量化能显著降长上下文显存，但可能影响长程一致性。量化后必须在目标任务上重新评测，不能只看困惑度。</p>
+
+      <p>蒸馏用大模型或集成模型的输出训练小模型，常见目标是 logits 蒸馏、序列级蒸馏和偏好蒸馏。MoE 用路由网络把 token 分给部分专家，在总参数很大时只激活一部分，从而降低单 token 计算；代价是路由不均衡、通信开销和训练稳定性。</p>
+
+      <h3>5.4 投机解码与延迟指标</h3>
+
+      <p>投机解码用一个小的草稿模型先猜若干 token，再由大模型并行验证，接受匹配的前缀。它在草稿命中率高时能降低延迟，但不改变输出分布（严格实现下）。服务指标要区分 TTFT（首 token 时间）、TPOT（每 token 时间）、端到端延迟和吞吐；只报“每秒 token 数”会掩盖交互体验。</p>
+    </section>
+
+    <section class="content-section" id="multimodal">
+      <p class="section-no">06</p>
+      <h2>多模态与扩散生成</h2>
+
+      <p>多模态模型要解决的不是“把图片塞进语言模型”这么简单，而是让不同模态的表示在同一语义空间里可对齐、可组合、可生成。图像理解、图像生成和视频生成的技术路线并不完全相同。</p>
+
+      <h3>6.1 视觉编码与对齐</h3>
+
+      <p>ViT 把图像切成 patch，线性投影后加位置编码，送入 Transformer。CLIP 用图文对比学习，把匹配的图文对拉近、不匹配的推远，得到可迁移的视觉-语言表示。LLaVA 类模型用视觉编码器加投影层，把视觉 token 接到语言模型；Qwen-VL 等模型则使用更复杂的视觉 tokenizer 和跨模态注意力。</p>
+
+      <p>视觉 token 数量直接影响上下文成本。高分辨率图像会产生大量 patch，常见做法是动态分辨率、切片、池化或查询式压缩。文档、表格和图表任务还需要 OCR、布局和局部区域定位，单靠全局图像编码往往不够。</p>
+
+      <h3>6.2 扩散模型</h3>
+
+      <p>扩散模型定义一条加噪过程：</p>
+
+      <pre><code>q(x_t | x_0) = N(sqrt(alpha_bar_t) * x_0, (1 - alpha_bar_t) * I)</code></pre>
+
+      <p>训练一个网络预测噪声、速度或干净样本，推理时从高斯噪声出发，逐步去噪。DDPM 用随机采样，DDIM 用确定性采样减少步数；少步蒸馏和一致性模型进一步把步数压到个位数。采样步数、guidance scale 和调度器会显著影响构图、细节和多样性。</p>
+
+      <p>Latent Diffusion 先把图像压到低维潜空间，再在潜空间做扩散，最后用解码器还原像素。这样大幅降低计算量，是 Stable Diffusion 系列的基础。U-Net 通过下采样和跳跃连接处理多尺度；DiT 用 Transformer 替代 U-Net，把时间步和条件作为 token 注入，扩展性更好。</p>
+
+      <h3>6.3 条件控制</h3>
+
+      <p>Classifier-free guidance 同时训练有条件与无条件分支，推理时把两者外推：</p>
+
+      <pre><code>eps_hat = eps_uncond + s * (eps_cond - eps_uncond)</code></pre>
+
+      <p><code>s</code> 越大越贴近提示，但过大时会过饱和、细节僵硬。ControlNet 通过额外条件分支注入边缘、深度、姿态；LoRA 用低秩适配器微调风格或主体；IP-Adapter 注入参考图。它们改变的是条件控制，不改变基础模型的全部知识。</p>
+
+      <h3>6.4 视频生成</h3>
+
+      <p>视频模型要在空间一致之外维持时间一致。常见路线包括：在图像模型上加入时间注意力或 3D 卷积；用视频 VAE 压缩时空；自回归预测下一段视频 token；或用扩散模型一次生成多帧。评估不仅是画质，还包括运动合理性、主体一致性、镜头语言和音画同步。</p>
+
+      <p>视频的 token 数和计算量远高于图像，长视频通常需要分段生成、关键帧控制、运动先验和后期拼接。生成一段“看起来能播”的视频，与生成一段“叙事和剪辑都成立”的视频，是两个不同难度的问题。</p>
+    </section>
+
+    <section class="content-section" id="retrieval">
+      <p class="section-no">07</p>
+      <h2>检索、工具与 Agent</h2>
+
+      <p>模型的参数化知识有截止时间、会遗忘、无法给出可靠出处。检索增强生成（RAG）把外部知识放在上下文里，让模型基于证据回答；工具调用则让模型能查询、计算和执行，而不是只凭语言先验。</p>
+
+      <h3>7.1 向量检索与 RAG</h3>
+
+      <p>文档先切块，再用 embedding 模型编码为向量，存入向量数据库；查询时编码问题，做近似最近邻搜索（HNSW、IVF、PQ 等），取回候选段落，必要时用 cross-encoder 重排。混合检索把 BM25 的精确匹配与向量语义召回结合，通常比单一召回更稳。</p>
+
+      <p>RAG 的瓶颈常在切块和评测：块太大，噪声多；块太小，语义不完整；表格和跨页内容需要结构化处理。回答阶段要强制引用、允许“不知道”，并在检索不到证据时拒答。把 RAG 当成“把文档塞进提示词”，通常会得到更长、更自信、但更难核对的回答。</p>
+
+      <h3>7.2 工具调用</h3>
+
+      <p>工具调用通常用 JSON Schema 描述函数名、参数和返回结构，模型输出结构化调用，运行时执行并把结果回填。关键工程点包括：参数校验、超时与重试、幂等、权限最小化、审计日志和错误可读化。模型不应直接持有高权限凭据；写操作要有确认和回滚。</p>
+
+      <h3>7.3 Agent 循环</h3>
+
+      <p>Agent 把“观察—思考—行动”串成循环：读取目标与状态，选择工具，执行，观察结果，更新计划。ReAct 是典型范式，Plan-and-Execute 先规划再执行，Reflexion 用失败反馈改进后续尝试。记忆可以分为短期上下文、长期向量记忆和结构化状态；没有状态管理的 Agent 很容易在长任务里重复劳动或偏离目标。</p>
+
+      <p>Agent 的可靠性不来自“更长的提示词”，而来自边界：工具白名单、沙箱、预算、超时、人工确认、可回滚和可观测。多 Agent 编排还会引入通信开销、责任边界和错误传播，不能默认比单 Agent 更好。</p>
+    </section>
+
+    <section class="content-section" id="evaluation">
+      <p class="section-no">08</p>
+      <h2>评测、安全与系统实践</h2>
+
+      <p>生成式系统没有单一“准确率”。同一模型在问答、摘要、代码、工具调用和多轮对话上的表现可能完全不同，评测必须和产品任务对齐。</p>
+
+      <h3>8.1 评测方法</h3>
+
+      <p>常见基准包括 MMLU、GPQA、HumanEval、MBPP、MT-Bench、Chatbot Arena 等。它们各有偏差：选择题不能代表开放生成，代码基准可能被训练数据污染，LLM-as-judge 会偏好长回答和特定风格，人类投票受展示顺序和用户群体影响。可靠的评测通常组合离线基准、领域测试集、人工评审和在线 A/B。</p>
+
+      <p>要区分能力评测与行为评测：前者问“会不会”，后者问“在什么条件下会做、做得是否稳定”。校准（calibration）关注模型信心是否匹配正确率；ECE 等指标可以量化，但生成任务的“信心”本身很难定义。</p>
+
+      <h3>8.2 幻觉与归因</h3>
+
+      <p>幻觉不是单一 bug，而是训练目标、数据覆盖、解码随机性、提示歧义和评测激励共同作用的结果。缓解手段包括检索增强、引用约束、工具校验、拒答策略、解码约束和事后核查。归因（attribution）要求每个结论能对应到证据片段；没有归因的“事实性提升”很难验证。</p>
+
+      <h3>8.3 安全与治理</h3>
+
+      <p>安全面包括提示注入、越狱、数据泄露、供应链、模型窃取、深度伪造和滥用。提示注入尤其难防，因为模型无法可靠区分“数据”和“指令”；系统设计要把外部内容视为不可信输入，限制工具权限，并对高风险动作做人工确认。</p>
+
+      <p>数据治理要覆盖来源许可、个人信息、保留期限、跨境传输和删除请求。模型卡、数据卡、评测报告和变更日志是工程交付的一部分，不是公关材料。</p>
+
+      <h3>8.4 系统与成本</h3>
+
+      <p>生产系统要同时优化质量、延迟、吞吐和成本。常见手段包括：缓存、批处理、前缀复用、模型路由（简单请求走小模型）、级联、流式输出、量化和容量规划。可观测性要记录提示版本、模型版本、检索片段、工具调用、token 用量和失败原因；没有这些，线上问题无法复现。</p>
+
+      <p>最后，训练和推理都受硬件约束。算力、显存带宽、互联和存储会改变“最佳架构”的选择；同样的模型在不同集群上的性价比可能完全不同。技术选型要把模型能力、数据闭环、评测体系和运维成本放在一起看。</p>
+    </section>
+
+    <section class="content-section" id="architecture">
+      <p class="section-no">09</p>
+      <h2>架构变体与训练细节</h2>
+
+      <p>标准 dense Transformer 不是唯一选择。参数规模、上下文长度和推理成本的压力，催生了几类结构性变体。它们不是互相替代的关系，很多模型会混合使用。</p>
+
+      <h3>9.1 稀疏专家（MoE）</h3>
+
+      <p>Mixture-of-Experts 把前馈层拆成多个专家，每个 token 只激活其中 top-k 个，由 router 计算权重：</p>
+
+      <pre><code>y = sum_{i in TopK(g(x))} g_i(x) * E_i(x)
+g(x) = softmax(TopK(router(x)))</code></pre>
+
+      <p>这样总参数量可以很大，而单 token 计算量只按激活专家数增长。难点在路由：如果少数专家吃掉大部分 token，会出现负载不均和训练不稳定，因此通常加 load-balancing loss、capacity factor 和专家并行。推理时还要处理不同专家在不同设备上的 all-to-all 通信，批处理效率未必线性提升。</p>
+
+      <p>MoE 的“大参数”不等于“大有效容量”。路由塌缩、专家同质化和训练数据不足，都会让多出来的参数闲置。评测时要同时看总参数、激活参数、路由熵和专家利用率，不能只报总参数量。</p>
+
+      <h3>9.2 低秩 KV 与 MLA</h3>
+
+      <p>长上下文推理的瓶颈之一是 KV cache。Multi-Head Latent Attention（MLA）把每层的 K/V 联合压缩到一个低维潜变量，推理时再上投影，显著降低缓存占用；同时用解耦的 RoPE 维度保留位置信息。DeepSeek-V2 系列是这一路线的代表之一。</p>
+
+      <p>MLA 的收益来自“缓存低秩潜变量”而不是“无成本压缩”。投影矩阵、解耦位置编码和训练稳定性都需要专门设计；压缩率越高，长程检索和细粒度回忆的损失风险越大。工程上要在缓存、质量和实现复杂度之间做联合评估。</p>
+
+      <h3>9.3 线性注意力与状态空间模型</h3>
+
+      <p>标准注意力对序列长度是二次复杂度。线性注意力用核函数近似 softmax，把计算改写为可结合的矩阵乘；状态空间模型（如 Mamba）用选择性递归：</p>
+
+      <pre><code>h_t = A_bar_t * h_{t-1} + B_bar_t * x_t
+y_t = C_t * h_t</code></pre>
+
+      <p>训练时用并行扫描，推理时是常数状态、线性时间。它们擅长长序列和高吞吐，但在精确召回、复制和复杂检索上通常不如全注意力；因此常见做法是混合层：多数层用线性/SSM，少数层保留全注意力，兼顾效率和召回。</p>
+
+      <h3>9.4 优化器、数值与稳定性</h3>
+
+      <p>大模型常用 AdamW：解耦权重衰减、一阶/二阶动量、偏差修正。关键超参包括学习率、warmup、β1/β2、epsilon、weight decay 和梯度裁剪。学习率通常先 warmup 再余弦或线性衰减；过大导致 loss spike，过小导致欠拟合。</p>
+
+      <pre><code>m_t = beta1 * m_{t-1} + (1 - beta1) * g_t
+v_t = beta2 * v_{t-1} + (1 - beta2) * g_t^2
+theta_t = theta_{t-1} - lr * (m_hat_t / (sqrt(v_hat_t) + eps) + wd * theta_{t-1})</code></pre>
+
+      <p>稳定性手段包括 QK-norm、z-loss、梯度裁剪、BF16/FP8 混合精度、激活重计算和 checkpoint 分片。出现 loss spike 时，需要定位是数据异常、数值溢出、通信错误还是学习率问题；直接跳过 batch 可能掩盖数据管线 bug。FP8 训练要关注缩放因子和异常值，不能只看吞吐。</p>
+
+      <h3>9.5 数据工程的深水区</h3>
+
+      <p>去重常用 MinHash/LSH、精确哈希和语义近重复；质量过滤用分类器、规则、困惑度和人工抽检；污染检测用 n-gram 重叠、canary 字符串和基准题目比对。数据配比不是静态权重，常见做法是分阶段课程、退火阶段提高高质量数据比例，以及针对代码、数学、多语言分别采样。</p>
+
+      <p>合成数据要有来源标记、去重和过滤，否则会放大模型偏差和错误。数据管线的版本、清洗规则、采样种子和 token 计数都应可追溯；否则训练结果无法解释，也无法复现。</p>
+    </section>
+
+    <section class="content-section" id="frontier">
+      <p class="section-no">10</p>
+      <h2>推理前沿与测试时计算</h2>
+
+      <h3>10.1 约束解码与结构化输出</h3>
+
+      <p>约束解码在每一步把不合法 token 的 logits 置为负无穷，只允许语法、正则或 JSON Schema 接受的后继。实现上通常把约束编译成有限状态机或下推自动机，再与词表做前缀匹配。它能保证格式合法，但不保证语义正确；过度约束还可能降低生成质量。</p>
+
+      <pre><code>allowed = fsm.next(token_prefix)
+logits[~allowed] = -inf
+next_token = sample(softmax(logits / T))</code></pre>
+
+      <p>JSON Schema、函数调用和 SQL 生成是典型场景。工程上要区分“语法合法”和“业务合法”：前者由解码保证，后者仍需参数校验、权限检查和执行结果验证。</p>
+
+      <h3>10.2 投机解码</h3>
+
+      <p>投机解码用一个便宜的小模型（draft）连续猜 k 个 token，再用目标模型并行打分，按接受概率保留前缀，拒绝后从修正分布继续。严格实现的输出分布与目标模型一致，收益取决于草稿命中率和验证成本。</p>
+
+      <p>Medusa 用额外解码头，EAGLE 用特征级草稿，tree attention 一次验证多条候选路径。投机解码不是“用小模型替代大模型”，而是把大模型的串行 decode 改成并行验证；在低并发、长输出场景收益更明显。</p>
+
+      <h3>10.3 长上下文服务</h3>
+
+      <p>长上下文不只是模型窗口。服务侧要处理 chunked prefill、prefix caching、KV cache 分页、抢占和批处理。chunked prefill 把长提示切成块，避免单请求长时间占满 GPU；prefix cache 复用相同系统提示的 KV；KV 压缩、量化、驱逐（H2O、SnapKV 等）用质量换显存。</p>
+
+      <p>RingAttention、序列并行和分布式 KV 可以跨设备扩展上下文，但通信开销会随规模上升。评测长上下文不能只做“大海捞针”，还要测多跳检索、长文摘要、跨段一致性和“中间遗忘”（lost in the middle）。</p>
+
+      <h3>10.4 测试时计算与推理模型</h3>
+
+      <p>测试时计算（test-time compute）把额外算力花在生成阶段：best-of-n 采样后由 verifier 选优、自洽性投票、过程奖励模型（PRM）逐步打分、树搜索或 MCTS。它可以把“一次生成”变成“搜索 + 验证”，但收益取决于验证器质量和任务可分解性。</p>
+
+      <p>推理模型常把长思维链与强化学习结合。GRPO 用同一问题的多组样本估计相对优势，省去独立 value model；PRM 提供步骤级监督；拒绝采样和可验证奖励（数学、代码）能提供较干净的信号。要警惕奖励黑客、过度思考、训练与推理分布不一致，以及“更长的思维链一定更好”的假设。</p>
+
+      <h3>10.5 工具协议与 Agent 运行时</h3>
+
+      <p>工具调用正从私有 JSON 约定走向标准化协议。Model Context Protocol（MCP）用 JSON-RPC 暴露资源、提示和工具，让模型客户端与数据源解耦；无论协议如何，运行时都要做 schema 校验、超时、重试、幂等、权限最小化、审计和人工确认。</p>
+
+      <p>Agent 的难点不在“会不会调用”，而在“什么时候停、失败怎么恢复、如何证明做过”。生产系统需要状态机、预算、沙箱、可回滚写操作和可观测的轨迹，而不是一个无限循环的提示词。</p>
+    </section>
+
+    <section class="content-section" id="generative">
+      <p class="section-no">11</p>
+      <h2>多模态与生成模型补充</h2>
+
+      <h3>11.1 流匹配与一致性模型</h3>
+
+      <p>扩散模型学习去噪，流匹配（flow matching）学习从噪声到数据的速度场，用 ODE 积分生成样本：</p>
+
+      <pre><code>dx/dt = v_theta(x, t)
+x_1 = x_0 + integral_0^1 v_theta(x_t, t) dt</code></pre>
+
+      <p>Rectified flow 让概率路径尽量直，减少采样步数；一致性模型直接学习“任意时刻到终点”的映射，支持少步生成。它们与扩散的训练目标不同，但共享“从简单分布运输到数据分布”的框架。</p>
+
+      <h3>11.2 视频生成的关键约束</h3>
+
+      <p>视频模型通常用时空 VAE 压缩帧序列，再在潜空间做扩散或自回归。时间注意力、3D 卷积、帧打包和运动先验决定一致性；分段生成需要重叠帧、关键帧锚定和后期拼接。评估包括 FVD、CLIPScore、光流一致性和人类偏好，但自动指标与“叙事是否成立”仍有明显差距。</p>
+
+      <p>长视频的难点是误差累积：局部合理不等于全局连贯。镜头切换、主体身份、物理规律和音画同步需要显式控制，不能只靠扩大模型。</p>
+
+      <h3>11.3 音频与全模态</h3>
+
+      <p>音频生成常先把波形压缩成离散 codec token（如 EnCodec、SoundStream），再用语言模型或扩散模型建模；语音合成还要处理韵律、音色、情感和流式低延迟。全模态模型把文本、图像、音频和视频编码到统一 token 空间，训练难点是模态对齐、数据配比和跨模态时序。</p>
+
+      <p>实时语音对话要求全双工、打断、回声消除和低延迟工具调用；这与离线转写是不同系统问题。评测要覆盖噪声、口音、重叠语音和长对话一致性。</p>
+
+      <h3>11.4 三维与多视图</h3>
+
+      <p>三维生成可从多视图扩散、NeRF、3D Gaussian Splatting 或原生 3D 表示入手。多视图一致性、几何精度和可编辑性是核心指标；从单图生成 3D 往往需要先验补全，不能把“看起来立体”当成“几何正确”。</p>
+    </section>
+
+    <section class="content-section" id="governance">
+      <p class="section-no">12</p>
+      <h2>工程治理与失败模式</h2>
+
+      <h3>12.1 评测统计与基准污染</h3>
+
+      <p>基准分数是估计值，不是真值。小样本评测要报告置信区间；pass@k 的常见无偏估计为：</p>
+
+      <pre><code>pass@k = 1 - C(n - c, k) / C(n, k)</code></pre>
+
+      <p>其中 n 是每题采样数，c 是通过数。基准污染来自训练数据包含题目、答案或近似改写；检测手段包括 n-gram 重叠、困惑度异常、题目扰动和 held-out 集。LLM-as-judge 存在位置偏差、长度偏好和自我偏好，需要校准与人工抽检。</p>
+
+      <h3>12.2 提示注入与数据投毒</h3>
+
+      <p>提示注入分直接注入（用户输入）和间接注入（网页、文档、工具返回）。模型无法可靠区分“数据”和“指令”，因此系统要把外部内容视为不可信输入：限制工具权限、隔离网络出口、对写操作做人工确认、对检索内容做来源标记。数据投毒则发生在训练或检索库，需要来源审计、异常检测和回滚。</p>
+
+      <h3>12.3 可靠性与可观测性</h3>
+
+      <p>生产系统要定义 SLO：首 token 延迟、错误率、工具成功率、答案引用覆盖率、人工升级率。可观测性至少记录请求 ID、模型版本、提示模板版本、检索片段、工具调用、token 用量、缓存命中和失败原因。没有这些，线上问题无法复现，也无法做成本归因。</p>
+
+      <p>发布流程应有离线评测、灰度、canary、回滚和数据漂移监控。模型升级不是普通依赖升级：输出分布会变，旧提示和评测集可能失效，必须重新跑回归。</p>
+
+      <h3>12.4 治理与合规</h3>
+
+      <p>数据治理覆盖来源许可、个人信息、保留期限、跨境传输和删除请求；模型治理覆盖模型卡、数据卡、评测报告、红队记录和变更日志。高风险场景还需要人工复核、申诉渠道和事故响应。治理不是文档负担，而是让系统在出错时可解释、可止损、可追责。</p>
+    </section>
+
+    <section class="content-section" id="math">
+      <p class="section-no">13</p>
+      <h2>数学与成本附录</h2>
+
+      <h3>13.1 常用目标函数</h3>
+
+      <pre><code>softmax(z)_i = exp(z_i) / sum_j exp(z_j)
+
+cross_entropy = - sum_i y_i * log(p_i)
+
+KL(p || q) = sum_i p_i * log(p_i / q_i)</code></pre>
+
+      <p>语言模型训练是最小化下一 token 的交叉熵，等价于最小化数据分布与模型分布之间的 KL（相差一个数据熵常数）。对齐阶段加入 KL 惩罚，是限制策略偏离参考模型；DPO 则把这个约束解析地写进偏好损失。</p>
+
+      <h3>13.2 复杂度与显存</h3>
+
+      <table>
+        <caption>常见序列建模路径的粗略复杂度</caption>
+        <thead>
+          <tr>
+            <th>路径</th>
+            <th>训练复杂度</th>
+            <th>解码复杂度</th>
+            <th>主要瓶颈</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>全注意力</td>
+            <td>O(n² · d)</td>
+            <td>每 token O(n · d)</td>
+            <td>长上下文 KV cache 与带宽</td>
+          </tr>
+          <tr>
+            <td>滑动窗口注意力</td>
+            <td>O(n · w · d)</td>
+            <td>每 token O(w · d)</td>
+            <td>窗口外信息无法直接召回</td>
+          </tr>
+          <tr>
+            <td>线性注意力 / SSM</td>
+            <td>O(n · d²)</td>
+            <td>每 token O(d²)</td>
+            <td>精确召回与并行实现</td>
+          </tr>
+          <tr>
+            <td>MoE 前馈</td>
+            <td>按激活专家计</td>
+            <td>按激活专家计</td>
+            <td>路由均衡与 all-to-all</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>KV cache 的单 token 显存可近似为：</p>
+
+      <pre><code>bytes_per_token ≈ 2 * layers * kv_heads * head_dim * bytes_per_element</code></pre>
+
+      <p>总缓存再乘以并发序列长度和 batch 大小。GQA/MQA 减少 <code>kv_heads</code>，MLA 压缩潜变量，量化降低 <code>bytes_per_element</code>，分页减少碎片；这些优化叠加时，要逐项测量质量和吞吐。</p>
+
+      <h3>13.3 扩展规律与参数效率</h3>
+
+      <pre><code>L(N, D) ≈ L_inf + A / N^alpha + B / D^beta</code></pre>
+
+      <p>这是经验拟合，不是物理定律。N 是参数量，D 是训练 token 数，alpha/beta 随数据分布和架构变化。它回答“给定计算预算，参数和数据怎么分”，不回答“这个产品该用多大模型”。推理成本、延迟、领域数据和合规要求会改变最优解。</p>
+
+      <p>LoRA 用低秩分解冻结原权重：</p>
+
+      <pre><code>W' = W + (alpha / r) * B * A
+A in R^{r x d_in}, B in R^{d_out x r}, r &lt;&lt; min(d_in, d_out)</code></pre>
+
+      <p>它显著减少可训练参数和优化器状态，但秩、目标模块、学习率和数据质量仍决定效果。LoRA 不是“免费微调”，也不能可靠注入大量新知识。</p>
+
+      <h3>13.4 常见误区</h3>
+
+      <ul>
+        <li>把参数量当能力：激活参数、数据质量、训练 token 和评测任务同样重要。</li>
+        <li>把困惑度当产品指标：困惑度低不等于事实准确、格式稳定或工具调用可靠。</li>
+        <li>把上下文长度当记忆：窗口大不代表能均匀利用，检索和结构化仍然必要。</li>
+        <li>把量化当无损：4-bit 可能明显改变长尾知识和长链推理，必须任务级复测。</li>
+        <li>把 Agent 当自动化：没有权限边界、回滚和人工确认的自动化，只是更快的故障。</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="reading">
+      <h2>延伸阅读</h2>
+
+      <ul>
+        <li>Vaswani et al., <cite>Attention Is All You Need</cite>, 2017.</li>
+        <li>Brown et al., <cite>Language Models are Few-Shot Learners</cite>, 2020.</li>
+        <li>Hoffmann et al., <cite>Training Compute-Optimal Large Language Models</cite>, 2022.</li>
+        <li>Ouyang et al., <cite>Training Language Models to Follow Instructions with Human Feedback</cite>, 2022.</li>
+        <li>Rafailov et al., <cite>Direct Preference Optimization</cite>, 2023.</li>
+        <li>Ho et al., <cite>Denoising Diffusion Probabilistic Models</cite>, 2020.</li>
+        <li>Rombach et al., <cite>High-Resolution Image Synthesis with Latent Diffusion Models</cite>, 2022.</li>
+        <li>Dosovitskiy et al., <cite>An Image is Worth 16x16 Words</cite>, 2020.</li>
+        <li>Radford et al., <cite>Learning Transferable Visual Models From Natural Language Supervision</cite>, 2021.</li>
+        <li>Dao et al., <cite>FlashAttention</cite>, 2022.</li>
+        <li>Kwon et al., <cite>Efficient Memory Management for Large Language Model Serving with PagedAttention</cite>, 2023.</li>
+        <li>Lewis et al., <cite>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</cite>, 2020.</li>
+        <li>Yao et al., <cite>ReAct: Synergizing Reasoning and Acting in Language Models</cite>, 2022.</li>
+      </ul>
+    </section>
+
+  </article>
+
+</main>
+
+<footer class="paper-foot">
+  <div class="paper-foot-inner">
+    <div class="paper-foot-top">
+      <a href="index.html">
+        <span class="paper-foot-kicker">上一篇 / PREV</span>
+        ← 返回基本原理详解
+      </a>
+      <a href="../index.html#principle">
+        <span class="paper-foot-kicker">返回 / BACK</span>
+        基本原理 →
+      </a>
+    </div>
+    <div class="paper-foot-bottom">
+      <p>本文为技术综述，公式与实现为教学简化；具体系统以论文、代码和官方文档为准。</p>
+      <div>© 2026 AIGC 科普 &nbsp;·&nbsp; <a href="#main">BACK TO TOP ↑</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
