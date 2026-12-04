@@ -477,6 +477,12 @@
       }, dur + 900);
     };
 
+    /* 给屏内提示用：直接按 hash 触发整屏缓动，不依赖页码链接的点击状态 */
+    window.__turnToHash = href => {
+      const idx = pageEls.findIndex(el => href === "#" + el.id);
+      if (idx >= 0) turnTo(idx);
+    };
+
     window.addEventListener("wheel", e => {
       if (e.ctrlKey || e.metaKey) return;
 
@@ -656,4 +662,14 @@
 
     syncPick();
   }
+
+  /* 每一屏底部的下滑提示：复用右侧页码的整屏缓动 */
+  document.querySelectorAll(".page-scroll").forEach(link => {
+    link.addEventListener("click", e => {
+      const href = link.getAttribute("href") || "";
+      if (!window.__turnToHash || !document.querySelector(href)) return;
+      e.preventDefault();
+      window.__turnToHash(href);
+    });
+  });
 })();
