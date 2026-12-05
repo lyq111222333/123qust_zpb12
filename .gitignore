@@ -1,0 +1,4 @@
+# PowerPoint files
+*.pptx
+~$*.pptx
+ppt-assets
